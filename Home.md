@@ -19,7 +19,7 @@ After the successful payment at https://channelize.io/pricing you'll get the API
 
 3. Extract these files, you will get framework files.
 4. Copy and paste these in your project directory.
-5. Drag and drop it in the Embedded Binaries section of your project as described in the below image.
+5. Drag and drop it in the Embedded Binaries section of your project
 
 ## Dependencies
 ** Requirements **
