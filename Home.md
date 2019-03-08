@@ -60,10 +60,11 @@ pod 'ZVActivityIndicatorView', '0.1.2'
 ```
 
 ## Configuration
-**Step 1** - Create a file with name Channelize-Info.plist as mentioned in the demo project.
-**Step 2** - Place required keys in the Channelize-Info.plist file according to
+* **Step 1** - Create a file with name Channelize-Info.plist as mentioned in the demo project.
+* **Step 2** - Place required keys in the Channelize-Info.plist file according to
+
 -> If you are using only API SDK, following keys are required
-```swift
+```xml
 <key>PUBLIC_KEY</key>
 <string>xxxx PublicKey xxxx</string>
 <key>API_URL</key>
@@ -77,7 +78,7 @@ pod 'ZVActivityIndicatorView', '0.1.2'
 * **GIPHY_API_KEY** => For stickers and GIF messages
 * **Note** => You can skip these keys if you don't want to use Location and Stickers message. You have to disable them in UI SDK customization.
 
-```swift
+```xml
 <key>MAP_API_KEY</key>
 <string>xxxx Map Key xxxx</string>
 <key>PUBLIC_KEY</key>
