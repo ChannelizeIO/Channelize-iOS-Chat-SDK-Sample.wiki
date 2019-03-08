@@ -90,6 +90,10 @@ pod 'ZVActivityIndicatorView', '0.1.2'
 <string>xxxx GIPHY API Key xxxx</string>
 ```
 
+## Language File
+If you are using UI SDK then, you need to create CHLocalizable.strings file in your project directory and put all strings from this url and change them according to you
+
+[CHLocalizable.strings](https://github.com/ChannelizeIO/Channelize-iOS/blob/master/CHLocalizable.strings)
 
 ## Channelize API SDK Integration
 Please visit this page for API SDK integration
