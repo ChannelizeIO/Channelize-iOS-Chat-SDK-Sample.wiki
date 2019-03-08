@@ -96,6 +96,25 @@ If you are using UI SDK then, you need to create CHLocalizable.strings file in y
 
 [CHLocalizable.strings](https://github.com/ChannelizeIO/Channelize-iOS/blob/master/CHLocalizable.strings)
 
+## Permissions
+Make sure you have the following permissions in your Info.plist file
+
+```xml
+<key>NSAppTransportSecurity</key>
+  <dict>
+  	<key>NSAllowsArbitraryLoads</key>
+  	<true/>
+  </dict>
+  <key>NSCameraUsageDescription</key>
+  <string>You can take photos to document your job.</string>
+  <key>NSLocationAlwaysUsageDescription</key>
+  <string>This app wants to access your location</string>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>This app wants to access your location</string>
+  <key>NSPhotoLibraryUsageDescription</key>
+  <string>You can select photos to attach to reports.</string>
+```
+
 ## Channelize API SDK Integration
 Please visit this page for API SDK integration
 https://github.com/ChannelizeIO/Channelize-iOS/wiki/Channelize-API-SDK-Integration
