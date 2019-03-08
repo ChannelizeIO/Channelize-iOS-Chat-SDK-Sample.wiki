@@ -100,6 +100,6 @@ If you are using UI SDK then, you need to create CHLocalizable.strings file in y
 Please visit this page for API SDK integration
 https://github.com/ChannelizeIO/Channelize-iOS/wiki/Channelize-API-SDK-Integration
 
-## Channelize API and UI SDK Integration
-Please visit these page for API and UI SDK integration
+## Channelize UI SDK Integration
+Please visit these page for UI SDK integration
 https://github.com/ChannelizeIO/Channelize-iOS/wiki/Channelize-iOS-UI-SDK-Documentation
