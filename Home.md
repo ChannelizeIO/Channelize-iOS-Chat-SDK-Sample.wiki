@@ -59,6 +59,37 @@ pod 'ZVProgressHUD', '2.0.0'
 pod 'ZVActivityIndicatorView', '0.1.2'
 ```
 
+## Configuration
+**Step 1** - Create a file with name Channelize-Info.plist as mentioned in the demo project.
+**Step 2** - Place required keys in the Channelize-Info.plist file according to
+-> If you are using only API SDK, following keys are required
+```swift
+<key>PUBLIC_KEY</key>
+<string>xxxx PublicKey xxxx</string>
+<key>API_URL</key>
+<string>xxxx API URL xxxxx </string>
+<key>MQTT_URL</key>
+<string>xxxxxxx MQTT URL xxxxxx</string>
+```
+
+-> If you are using both API and UI SDKs, then following keys are required
+**Map API Key** => For Location Messages
+**GIPHY_API_KEY** => For stickers and GIF messages
+**Note** => You can skip these keys if you don't want to use Location and Stickers message. You have to disable them in UI SDK customization.
+
+```swift
+<key>MAP_API_KEY</key>
+<string>xxxx Map Key xxxx</string>
+<key>PUBLIC_KEY</key>
+<string>xxxx PublicKey xxxx</string>
+<key>API_URL</key>
+<string>xxxx API URL xxxxx </string>
+<key>MQTT_URL</key>
+<string>xxxxxxx MQTT URL xxxxxx</string>
+<key>GIPHY_API_KEY</key>
+<string>xxxx GIPHY API Key xxxx</string>
+```
+
 
 ## Channelize API SDK Integration
 Please visit this page for API SDK integration
