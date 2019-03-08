@@ -73,9 +73,9 @@ pod 'ZVActivityIndicatorView', '0.1.2'
 ```
 
 -> If you are using both API and UI SDKs, then following keys are required
-**Map API Key** => For Location Messages
-**GIPHY_API_KEY** => For stickers and GIF messages
-**Note** => You can skip these keys if you don't want to use Location and Stickers message. You have to disable them in UI SDK customization.
+* **Map API Key** => For Location Messages
+* **GIPHY_API_KEY** => For stickers and GIF messages
+* **Note** => You can skip these keys if you don't want to use Location and Stickers message. You have to disable them in UI SDK customization.
 
 ```swift
 <key>MAP_API_KEY</key>
