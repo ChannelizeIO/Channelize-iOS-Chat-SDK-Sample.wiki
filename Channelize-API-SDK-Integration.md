@@ -2,9 +2,52 @@
 
 The following documentation is built to help you with integration of our iOS API SDK into your project.
 
-The Channelize API SDK can be installed using the following method
+## Dependencies
+**Requirements** Before we begin, please do make sure that
 
-Firstly, you will need to register on Channelize: https://channelize.io/pricing
+1. Your application is built on iOS 9.0 or above.
+2. Since Channelize SDK as of now only supports Version 9.0 or higher.
+3. You have Xcode 9.4.1 or later as your IDE to install and run Channelize SDK on iOS.
+4. Swift 4 / 4.1
+
+## Pod Installation
+To use API SDK you need to install following pods
+```xml
+pod 'MQTTClient', '0.14.0'
+pod 'MQTTClient/Websocket'
+pod 'Alamofire', '4.7.3'
+pod 'AlamofireObjectMapper', '5.1.0'
+```
+## Required Files
+You need create an .plist file with name as "Channelize-Info.plist" and place following keys 
+
+```xml
+<key>PUBLIC_KEY</key>
+<string>xxxx PublicKey xxxx</string>
+<key>API_URL</key>
+<string>xxxx API URL xxxxx </string>
+<key>MQTT_URL</key>
+<string>xxxxxxx MQTT URL xxxxxx</string>
+```
+
+## App Permission
+Make sure following app permissions are in your app info.plist file
+```xml
+<key>NSAppTransportSecurity</key>
+  <dict>
+  	<key>NSAllowsArbitraryLoads</key>
+  	<true/>
+  </dict>
+```
+
+## Configuring Channelize
+- To configure Channelize you need to add the following code in `didFinishLaunchingWithOptions` function of your project's `AppDelegate.swift` file 
+ 
+  ```swift
+    Channelize.configure()
+  ```
+
+
 
 ## Install and configure iOS API SDK
 
