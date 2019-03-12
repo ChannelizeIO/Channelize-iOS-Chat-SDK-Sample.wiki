@@ -64,6 +64,8 @@ You need to create `.plist` file with name as `Channelize-Info.plist`, and put f
 <key>GIPHY_API_KEY</key>
 <string>xxxx GIPHY API Key xxxx</string>
 ```
+![](https://i.imgur.com/NVYFZZh.gif)
+
 You also need to create a .string file with name as "CHLocalizable.strings" in your project directory. Copy all entries from this file and change them according to you.
 [CHLocalizable.strings](https://github.com/ChannelizeIO/Channelize-iOS/blob/master/CHLocalizable.strings)
 
