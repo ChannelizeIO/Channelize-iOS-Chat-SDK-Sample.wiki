@@ -72,43 +72,6 @@ Channelize.disconnect()
 Channelize.main.logout()
 ```
 
-## API References 
-
-
-## Integration 
-
-Here are the few steps that you need to follow for integrating Channelize API with your application. It includes configuring Channelize. 
-
-**Login to Channelize Server**
-
-  - You need to **login** first before launching channelize by adding the following code on login button action
-  ```swift
-    Channelize.main.login(username: email, password: password){(user,error) in
-    	guard error == nil else {    // Error. 
-           return
-        }
-    }		
-  ```
-**Connect to Channelize Server**
-
-  - Connect logged in user to our server to get various event delegate calls
-  ```swift
-    Channelize.connect()
-  ```
-**Disconnect to Channelize Server**
-
-  - Disconnect logged in user from our server to stop receiving further notifications, messages and event notifications
-  ```swift
-    Channelize.disconnect()
-  ```
-
-**Logout from Channelize Server**
-
-  - For performing **Logout** action you need to add the following code
-  ```swift
-    Channelize.main.logout()
-  ```
-
 ## API References
 
 ### APIs for Conversations
@@ -134,6 +97,67 @@ CHService.main.getChats(limit: 50, offset: 0, completion: {(conversations,error)
     // Do your stuff here
 })
 ```
+**Get Conversation With a particular user
+- To get conversation with a particular User, make following API request
+```swift
+CHService.main.getChat(with: USER_ID, completion: {(conversation,error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+})
+```
+**Get Conversation of conversation id
+- To get conversation with a particular id, make following API request
+```swift
+CHService.main.getChat(of: CHAT_ID, completion: {(conversation,error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+})
+```
+
+### Groups APIs
+**Get total Number of groups Count**
+- To get total number of groups, make following API request
+```swift
+CHService.main.getGroupsCount(completion: {(groupsCount) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+})
+```
+
+**Get List of Groups**
+- To get list of groups, make following API request
+```swift
+//limit: Numbers of groups list in one call
+//offset: Starting index for groups list call
+CHService.main.getGroups(limit: LIMIT, offset: OFFSET, completion: {(conversations,error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+})
+```
+**Creating Groups**
+- To create a groups, create following API request
+Fields are:
+- `title`:(String,Required) -> Title of the group
+- `memberIds`:(Array,Required) -> Groups Members Ids
+- `imageData`: (Data,Optional) -> Image Data for Group Profile Image
+- `completion`:()
+```swift
+CHService.main.createGroup(title: GROUP_TITLE, memberIds: [MEMBERS_IDS], imageData: IMAGE_DATA, completion: {(conversation,error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+})
+```
+
 
 ### Conversations
 
