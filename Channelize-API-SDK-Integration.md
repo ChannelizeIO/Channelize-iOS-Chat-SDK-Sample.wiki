@@ -345,7 +345,7 @@ To forward a message, following parameters are required
 - ownerId -> Current user id
 
 ```swift
-let params:Parameters = [
+let params:[String:Any] = [
     "messageIds" : messageIds,
     "chatIds"    : selectedChatIds,
     "userIds"    : selectedUserIds,
