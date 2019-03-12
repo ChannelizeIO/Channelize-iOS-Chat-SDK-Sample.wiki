@@ -1,5 +1,9 @@
 Welcome to the Channelize-iOS
 
+# Contents
+[Introduction Channelize-iOS](#channelize-iOS)
+[Integration](#integration)
+
 ## Channelize-iOS
 
 The following documentation is built to help you with installing our iOS SDKs into your project.
@@ -20,6 +24,8 @@ After the successful payment at https://channelize.io/pricing you'll get the API
 3. Extract these files, you will get framework files.
 4. Copy and paste these in your project directory.
 5. Drag and drop it in the Embedded Binaries section of your project
+
+## Integration
 
 ## Dependencies
 ** Requirements **
