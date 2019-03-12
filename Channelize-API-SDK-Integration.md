@@ -433,6 +433,22 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
        }
     }
   ```
+**Update User Settings**
+You can set following settings for a user
+- visibility(Bool) -> To show or hide user online offline status
+- isOnline(Bool) -> To set user online or offline
+- notification(Bool) -> To send or stop notification to a user
+
+To update user settings, make following api request. Send settings which you want to update in params(dictionary of type [String:Any])
+
+```swift
+Channelize.updateUserSettings(params: [String : Any], completion: {(user,error) in
+            if let error = error {
+                return print(error.localizedDescription)
+            }
+            //Do your stuff
+        })
+```
 
 ## Real Time Updates
 - To handle real time Updates using MQTT, please refer to this page
