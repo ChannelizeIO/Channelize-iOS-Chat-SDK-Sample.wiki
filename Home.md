@@ -1,8 +1,8 @@
 Welcome to the Channelize-iOS
 
 # Contents
-[Introduction Channelize-iOS](#channelize-iOS)
-[Integration](#integration)
+* [Introduction Channelize-iOS](#channelize-iOS)
+* [Integration](#integration)
 
 ## Channelize-iOS
 
