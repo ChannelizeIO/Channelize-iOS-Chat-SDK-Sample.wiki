@@ -2,6 +2,14 @@
 
 The following documentation is built to help you with integration of our iOS API SDK into your project.
 
+## Contents
+1. [Dependencies](#dependencies)
+2. [Pod Installation](#pod-installation)
+3. [Required Files](#required-files)
+4. [App Permission](#app-permissions)
+5. [Configuring and Connecting](#configuring-and-connecting)
+6. [API references](#aPI-references) 
+
 ## Dependencies
 **Requirements** Before we begin, please do make sure that
 
@@ -39,6 +47,7 @@ Make sure following app permissions are in your app info.plist file
   	<true/>
   </dict>
 ```
+## Configuring and Connecting
 
 ## Configuring Channelize
 - To configure Channelize you need to add the following code in `didFinishLaunchingWithOptions` function of your project's `AppDelegate.swift` file 
