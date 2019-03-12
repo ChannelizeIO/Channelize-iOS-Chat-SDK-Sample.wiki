@@ -337,6 +337,32 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
     }
 
   ```
+**Forwarding a message**
+To forward a message, following parameters are required
+- messageIds -> Array of string containing message ids to be forwarded
+- chatIds -> Array of string containing conversations ids
+- userIds -> Array of string containing ids of users to whom message to be forwared
+- ownerId -> Current user id
+
+```swift
+let params:Parameters = [
+    "messageIds" : messageIds,
+    "chatIds"    : selectedChatIds,
+    "userIds"    : selectedUserIds,
+    "ownerId"    : Channelize.main.currentUserId()!
+]
+CHService.main.forwardMessage(params: params, completion: {[weak self] (status) in
+    if(status){
+    } else {
+    }
+})
+```
+
+
+"messageIds" : messageIds,
+                "chatIds"    : selectedChatIds,
+                "userIds"    : selectedUserIds,
+                "ownerId"    : Channelize.main.currentUserId()!
 
 ### Users
 
