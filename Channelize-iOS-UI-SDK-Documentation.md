@@ -9,6 +9,14 @@ The Channelize SDKs help you to build the UI with real-time messaging. Our Chann
 Install and configure iOS UI SDK
 
 # Installing and Configuring iOS UI SDK
+1. [Dependencies](#dependencies)
+2. [Pods Installation](#pods-installation)
+3. [Required Files](#required-files)
+4. [App Permission](#app-permission)
+5. [Configuring](#configuring)
+6. [Launching Channelize](#launching-channelize)
+7. [Customizing UI](#customizing-ui)
+
 1. [Downloading Framework File](#downloading-framework-file)
 2. [Integrating in your Project](#integrating-in-your-project)
 3. [Dependencies](#dependencies)
