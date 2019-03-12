@@ -26,6 +26,8 @@ After the successful payment at https://channelize.io/pricing you'll get the API
 5. Drag and drop it in the Embedded Binaries section of your project
 
 ## Integration
+1. [Click Here if you Have Purchase only API SDK](https://github.com/ChannelizeIO/Channelize-iOS/wiki/Channelize-API-SDK-Integration)
+2. [Click Here if you have purchase both API and UI SDK](https://github.com/ChannelizeIO/Channelize-iOS/wiki/Channelize-iOS-UI-SDK-Documentation)
 
 ## Dependencies
 ** Requirements **
