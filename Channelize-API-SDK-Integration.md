@@ -43,62 +43,38 @@ Make sure following app permissions are in your app info.plist file
 ## Configuring Channelize
 - To configure Channelize you need to add the following code in `didFinishLaunchingWithOptions` function of your project's `AppDelegate.swift` file 
  
-  ```swift
-    Channelize.configure()
-  ```
-
-
-
-## Install and configure iOS API SDK
-
-You'll get the `Channelize-API.framework` file.
-
- - Download the `Channelize-API.framework` file.
- - Copy and paste it in your project directory.
- - Drag and drop it in the `Embedded Binaries` section of your project.
- 
-
-## Dependencies
-**Requirement**
-
-Before we begin, please do make sure that
-
- - Your application is built on iOS 9.0 or above. Since Channelize SDK as of now only supports Version 9.0 or higher.
- - You have Xcode 9.4.1 or later as your IDE to install and run Channelize SDK on iOS.
- - Swift 4 / 4.1
- 
-**Pod Installation**
-
- - You need to install few dependency pods just after you are done copying SDK in you project otherwise the project will not compile.
-
-```xml
-
-  pod 'MQTTClient', '0.14.0'
-  pod 'MQTTClient/Websocket'
-  pod 'Alamofire', '4.7.3'
-  pod 'AlamofireObjectMapper', '5.1.0'
-  
+```swift
+Channelize.configure()
 ```
- - Run `pod install` after setting up pods in your project.
- 
- 
- ## Configuration
- 
-  **Step 1** - Create a file with name `Channelize-Info.plist` as mentioned in the demo project.
+## Login to Channelize Server
+- You need to **Login** into Channelize server before using APIs. To login add following code in your app(most preferred on login button action in your app)
+```swift
+Channelize.main.login(username: email, password: password){(user,error) in 
+   guard error == nil else {
+       return }
+  //Use User details here
+```
+## Connecting User to Channelize Server 
+- Connect user to get various event delegate calls(Please connect only logged users)
+```swift
+Channelize.connect()
+``` 
 
-  **Step 2** - Place all the required keys in the `Channelize-Info.plist` file.
-  
+## Disconnecting User from Channelize Server
+- Disconnect a user from Channelize server to stop receiving further notifications, messages and event notifications 
+```swift
+Channelize.disconnect()
+```
+
+## Logout From Channelize Server
+- To logout from Channelize server, please add following code, where you want user to logout
+```swift
+Channelize.main.logout()
+```
+
 ## Integration 
 
 Here are the few steps that you need to follow for integrating Channelize API with your application. It includes configuring Channelize. 
-
-**Configuring Channelize**
-
-  - To configure Channelize you need to add the following code in `didFinishLaunchingWithOptions` function of your project's `AppDelegate.swift` file 
- 
-  ```swift
-    Channelize.configure()
-  ```
 
 **Login to Channelize Server**
 
