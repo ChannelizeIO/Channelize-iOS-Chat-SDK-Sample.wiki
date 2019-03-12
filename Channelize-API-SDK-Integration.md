@@ -357,13 +357,6 @@ CHService.main.forwardMessage(params: params, completion: {[weak self] (status) 
     }
 })
 ```
-
-
-"messageIds" : messageIds,
-                "chatIds"    : selectedChatIds,
-                "userIds"    : selectedUserIds,
-                "ownerId"    : Channelize.main.currentUserId()!
-
 ### Users
 
 **Retrieve a list of all or certain users**
