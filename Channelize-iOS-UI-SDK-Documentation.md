@@ -96,6 +96,13 @@ Make sure you have the following permissions in your Info.plist file.
   <string>This app wants to access your Microphone</string>
 ```
 ## Configuring
+
+**Note: Where ever you want to use Channelize, please import following
+```swift
+import Channelize
+import Channelize_API
+```
+
 ### Configuring Channelize
 - To configure Channelize you need to add the following code in `didFinishLaunchingWithOptions` function of your project's `AppDelegate.swift` file
 ```swift
