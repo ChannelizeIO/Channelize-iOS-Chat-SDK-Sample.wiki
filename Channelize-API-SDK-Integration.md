@@ -143,12 +143,14 @@ CHService.main.getGroups(limit: LIMIT, offset: OFFSET, completion: {(conversatio
 })
 ```
 **Creating Groups**
+- `CHConversation` objects are created by calling `createGroup(title:memberIds:imageData:completion)` using `CHService` class. 
 - To create a groups, create following API request
 Fields are:
 - `title`:(String,Required) -> Title of the group
 - `memberIds`:(Array,Required) -> Groups Members Ids
 - `imageData`: (Data,Optional) -> Image Data for Group Profile Image
-- `completion`:()
+- `completion`:(Required, ChatData): Completion handler which return the created object of CHConversation & error if the request failed.
+
 ```swift
 CHService.main.createGroup(title: GROUP_TITLE, memberIds: [MEMBERS_IDS], imageData: IMAGE_DATA, completion: {(conversation,error) in
     if let error = error {
@@ -158,107 +160,69 @@ CHService.main.createGroup(title: GROUP_TITLE, memberIds: [MEMBERS_IDS], imageDa
 })
 ```
 
+**Leave a group**
+- To leave a group, make following API request using conversation object of that group.
+```swift
+conversation.leave(){(status, error) in
+    guard error == nil else {    // Error.
+        return
+    }
+}
+```
+**Add Member to a group**
+- To add a member to the Group make following API request using conversation object of that group.
+```swift
+conversation.addMembers(userIds: [USER_IDS]){(conversation, error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+}
+```
+**Remove Member from the Group**
+- To remove members from the group, make following API request using conversation object of that group.
+```swift
+conversation.removeMembers(userIds: [USER_IDS]){(conversation, error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+}
+```
+**Make a member Admin of the Group**
+- To make members admin of the group, make following API request using conversation object of that group.
+```swift
+conversation.makeAdmin(userId: USER_ID){(status, error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+}
+```
+**Updating a group Title**
+- To update title of the group, make following API request using conversation object of that group.
+```swift
+conversation.changeTitle(title: TITLE_NAME){(conversation, error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+}
+```
+
+**Updating Group Profile Photo**
+- To update a group profile photo, make following API request using conversation object of that group.
+```swift
+conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+}
+```
 
 ### Conversations
 
-**Retrieve a list of all or certain conversations**
-
-  - For getting the total number of chats you can request the following call - 
-
-   ```swift
-    CHService.main.getRecentChatCount() {(count, error) in
-            
-        if let error = error {
-            return print(error.localizedDescription)
-        }    
-     
-     }
-  ```
-
-  - You can also retrieve a list of all conversations in Channelize application by requesting the following call.
-
-  ```swift
-    CHService.main.getChats(limit: DEFAULT_LIMIT, offset: OFFSET) {(conversations, error) in
-            
-        if let error = error {
-            return print(error.localizedDescription)
-        }    
-     
-     }
-  ```
-
-**Retrieve a list of all or certain group conversations**
-
-  - For getting the total number of groups you can request the following call - 
-
-   ```swift
-    CHService.main.getGroupsCount() {(count, error) in
-            
-        if let error = error {
-            return print(error.localizedDescription)
-        }    
-     
-     }
-  ```
-
-  - You can also retrieve a list of group conversations in Channelize application by requesting the following call.
-
-  ```swift
-    CHService.main.getGroups(limit: DEFAULT_LIMIT, offset: OFFSET) {(conversations, error) in
-            
-        if let error = error {
-            return print(error.localizedDescription)
-        }    
-     
-     }
-  ```
-
-**Retrieve a conversation for a particular user**
-
-  - You can also retrieve a conversations with a user in Channelize application by requesting the following call.
-
-  ```swift
-    CHService.main.getChat(with: USER_ID) {(conversation, error) in
-            
-        if let error = error {
-            return print(error.localizedDescription)
-        }    
-     
-     }
-  ```
-
-**Retrieve a conversation using `conversation id`**
-
-  - You can also retrieve a conversations using a `conversation id` in Channelize application by requesting the following call.
-
-  ```swift
-    CHService.main.getChat(of: CONVERSATION_ID) {(conversation, error) in
-            
-        if let error = error {
-            return print(error.localizedDescription)
-        }    
-     
-     }
-  ```
-
-
-
-**Creating a conversation**
-
-  - `CHConversation` objects are created by calling `createGroup(title:memberIds:imageData:completion)` using `CHService` class. The fields are as follows:
-      - _title (Required, String)_: text title of Group.
-      - _memberIds (Required, [String])_: An array of String containing IDs of users.
-      - _imageData (Optional, Data)_: An optional Data object of the image used for profile picture.
-      - _completion (Required, ChatData)_: Completion handler which return the created object on CHConversation & error is the request failed.
-
-  ```swift
-    CHService.main.createGroup(title:String, memberIds:[String], imageData:Data?){(conversation, error) in
-       guard error == nil else {    // Error.
-          return
-       }
-    }
-
-  ```
 **Deleting a conversation**
   - You can delete a conversation using the delete api call. Deleting a conversation also deletes it's associated messages 
   
@@ -283,73 +247,6 @@ CHService.main.createGroup(title: GROUP_TITLE, memberIds: [MEMBERS_IDS], imageDa
     }
 
   ```
-
-**Leave a Group**
-
-  ```swift
-    conversation.leave(){(status, error) in
-       guard error == nil else {    // Error.
-          return
-       }
-    }
-
-  ```
-
-**Add members to a Group**
-
-  ```swift
-    conversation.addMembers(userIds: [USER_IDS]){(conversation, error) in
-       guard error == nil else {    // Error.
-          return
-       }
-    }
-
-  ```
-
-**Remove members from a Group**
-
-  ```swift
-    conversation.removeMembers(userIds: [USER_IDS]){(conversation, error) in
-       guard error == nil else {    // Error.
-          return
-       }
-    }
-
-  ```
-
-**Make a Admin of a Group**
-
-  ```swift
-    conversation.makeAdmin(userId: USER_ID){(status, error) in
-       guard error == nil else {    // Error.
-          return
-       }
-    }
-
-  ```
-
-**Update Group Title**
-
-  ```swift
-    conversation.changeTitle(title: TITLE_NAME){(conversation, error) in
-       guard error == nil else {    // Error.
-          return
-       }
-    }
-
-  ```
-
-**Update Group Profile Image**
-
-  ```swift
-    conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
-       guard error == nil else {    // Error.
-          return
-       }
-    }
-
-  ```
-
 
 ### Messages
 
