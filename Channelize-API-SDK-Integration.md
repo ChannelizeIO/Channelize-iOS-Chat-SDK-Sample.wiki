@@ -117,6 +117,26 @@ CHService.main.getChat(of: CHAT_ID, completion: {(conversation,error) in
     // Do your stuff here
 })
 ```
+**Clearing a Conversation**
+- To clear a conversation, make following API request using a conversation object.
+```swift
+conversation.clear(){(status, error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+}
+```
+**Deleting a Conversation**
+- To delete a conversation, make following API request using a conversation object.
+```swift
+conversation.delete(){(status, error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+}
+``` 
 
 ### Groups APIs
 **Get total Number of groups Count**
@@ -221,33 +241,6 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
 }
 ```
 
-### Conversations
-
-**Deleting a conversation**
-  - You can delete a conversation using the delete api call. Deleting a conversation also deletes it's associated messages 
-  
-  ```swift
-    conversation.delete(){(status, error) in
-       guard error == nil else {    // Error.
-          return
-       }
-    }
-
-  ```
-
-**Clearing a conversation**
-
-  - You can clear a conversation by calling `clear()` on conversation instance. It'll delete all the messages - 
-  
-  ```swift
-    conversation.clear(){(status, error) in
-       guard error == nil else {    // Error.
-          return
-       }
-    }
-
-  ```
-
 ### Messages
 
 **Get the list of messages for a conversation** 
@@ -255,24 +248,22 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
   - For getting the total number of messages  - 
 
    ```swift
-    conversation.getMessageCount() {(count, error) in
-            
+    conversation.getMessageCount() {(count, error) in   
         if let error = error {
             return print(error.localizedDescription)
-        }    
-     
+        }
+        //Do your stuff here  
      }
   ```
 
   - Using the `getMessages(limit:Int?, offset:Int?, completion:completion)` call you can retrieve the list of messages which provide an array of `CHMessage` type objects.
 
   ```swift
-    conversation.getMessages(limit: DEFAULT_LIMIT, offset: OFFSET) {(messages, error) in
-            
+    conversation.getMessages(limit: DEFAULT_LIMIT, offset: OFFSET) {(messages, error) in  
         if let error = error {
             return print(error.localizedDescription)
         }    
-     
+        //Do your stuff here
      }
   ```
 
@@ -281,12 +272,11 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
   - Using the `deleteMessages(messageIds:[String], completion: completion)` call you can delete messages using their ID's.
 
   ```swift
-    conversation.deleteMessages(messageIds:[MESSAGE_ID'S]){(status, error) in
-            
+    conversation.deleteMessages(messageIds:[MESSAGE_ID'S]){(status, error) in   
         if let error = error {
             return print(error.localizedDescription)
-        }    
-     
+        }
+        //Do your stuff here    
      }
   ```
 
@@ -300,8 +290,7 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
 
 **Mark a message as read** 
 
-  - Using the `markAsRead()` call you can delete messages using their ID's.
-
+  - Using the `markAsRead()` call you can mark a message read
   ```swift
     message.markAsRead()
   ```
@@ -346,12 +335,11 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
   - For getting the total number of user you can request the following call - 
 
    ```swift
-    CHService.main.getUserCount() {(count, error) in
-            
+    CHService.main.getUserCount() {(count, error) in    
         if let error = error {
             return print(error.localizedDescription)
         }    
-     
+        //Do your stuff here
      }
   ```
 
@@ -359,11 +347,10 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
 
   ```swift
     CHService.main.getUsers(limit: defaultLimit, offset: offset){(users, error) in
-            
         if let error = error {
             return print(error.localizedDescription)
         }    
-     
+        //Do your stuff here
      }
   ```
 
@@ -372,12 +359,11 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
   - You can also retrieve a list of group conversations in Channelize application by requesting the following call.
 
   ```swift
-    CHService.main.getOnlineUsers {(onlineUsers, error) in
-            
+    CHService.main.getOnlineUsers {(onlineUsers, error) in 
         if let error = error {
             return print(error.localizedDescription)
         }    
-     
+        //Do your stuff here
      }
   ```
 
@@ -387,11 +373,10 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
 
   ```swift
     CHService.main.getUser(with: USER_ID) {(user, error) in
-            
         if let error = error {
             return print(error.localizedDescription)
         }    
-     
+        //Do your stuff here
      }
   ```
 
@@ -438,7 +423,3 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
        }
     }
   ```
-
-
-
-
