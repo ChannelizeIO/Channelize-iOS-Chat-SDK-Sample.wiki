@@ -6,9 +6,10 @@ The following documentation is built to help you with integration of our iOS API
 1. [Dependencies](#dependencies)
 2. [Pod Installation](#pod-installation)
 3. [Required Files](#required-files)
-4. [App Permission](#app-permissions)
+4. [App Permission](#app-permission)
 5. [Configuring and Connecting](#configuring-and-connecting)
-6. [API references](#aPI-references) 
+6. [API references](#aPI-references)
+7. [Real Time Updates](#real-time-updates) 
 
 ## Dependencies
 **Requirements** Before we begin, please do make sure that
@@ -432,3 +433,7 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
        }
     }
   ```
+
+## Real Time Updates
+- To handle real time Updates using MQTT, please refer to this page
+https://github.com/BigStepTechnologies/Messenger-iOS/wiki/MQTT-Subscriber-Setup-with-Channelize-API-SDK
