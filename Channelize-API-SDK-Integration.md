@@ -436,4 +436,4 @@ conversation.updateProfileImage(data: IMAGE_DATA){(conversation, error) in
 
 ## Real Time Updates
 - To handle real time Updates using MQTT, please refer to this page
-https://github.com/BigStepTechnologies/Messenger-iOS/wiki/MQTT-Subscriber-Setup-with-Channelize-API-SDK
+https://github.com/ChannelizeIO/Channelize-iOS/wiki/MQTT-Subscriber-Setup-with-Channelize-API-SDK
