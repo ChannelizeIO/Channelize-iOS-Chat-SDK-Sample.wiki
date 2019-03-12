@@ -97,7 +97,7 @@ CHService.main.getChats(limit: 50, offset: 0, completion: {(conversations,error)
     // Do your stuff here
 })
 ```
-**Get Conversation With a particular user
+**Get Conversation With a particular user**
 - To get conversation with a particular User, make following API request
 ```swift
 CHService.main.getChat(with: USER_ID, completion: {(conversation,error) in
@@ -107,7 +107,7 @@ CHService.main.getChat(with: USER_ID, completion: {(conversation,error) in
     // Do your stuff here
 })
 ```
-**Get Conversation of conversation id
+**Get Conversation of conversation id**
 - To get conversation with a particular id, make following API request
 ```swift
 CHService.main.getChat(of: CHAT_ID, completion: {(conversation,error) in
