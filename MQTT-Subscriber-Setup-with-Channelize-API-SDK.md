@@ -86,18 +86,23 @@ class ViewController: UIViewController, CHUserEventDelegate {
         
         // ...
     }
+    // Any new contact is added
     func didUserAdded(user: CHUser?) {
     }
-
+    
+    // Any contact removed from your contact list
     func didUserRemoved(user: CHUser?) {
     }
-
+    
+    // If Contact online offline status changed
     func didChangeUserStatus(user: CHUser?){
     }
-
+    
+    // If any contact blocked me
     func didUserBlocked(isMe:Bool,userId:String?){
     }
-
+    
+    // if ant Contact unblocked me
     func didUserUnblocked(isMe:Bool,user: CHUser?){
     }
 }
