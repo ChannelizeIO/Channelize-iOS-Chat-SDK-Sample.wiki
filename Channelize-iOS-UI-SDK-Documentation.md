@@ -15,24 +15,8 @@ Install and configure iOS UI SDK
 4. [App Permission](#app-permission)
 5. [Configuring](#configuring)
 6. [Launching Channelize](#launching-channelize)
-7. [Customizing UI](#customizing-ui)
-
-1. [Downloading Framework File](#downloading-framework-file)
-2. [Integrating in your Project](#integrating-in-your-project)
-3. [Dependencies](#dependencies)
-4. [Configuration](#configuration)
-5. [Language Strings File](#language-strings-file)
-6. [Launching Channelize](#launching-channelize)
 7. [Handling Push Notifications](#handling-push-notification)
-
-## Downloading Framework File
-Firstly, you will need to register on Channelize: https://channelize.io/pricing. 
-1. You'll get the Channelize.framework file
-2. Download the Channelize.framework file
-
-## Integrating in your Project
-1. Copy and paste it in your project directory.
-2. Drag and drop it in the Embedded Binaries section of your project.
+8. [Customizing UI](#customizing-ui)
 
 ## Dependencies
 ### Requirement
@@ -41,7 +25,7 @@ Before we begin, please do make sure that
 * You have Xcode 9.4.1 or later as your IDE to install and run Channelize SDK on iOS.
 * Swift 4 / 4.1
 
-### Pod Installation
+## Pods Installation
 * You need to install few dependency pods just after you are done copying SDK in you project otherwise the project will not compile.
 * Following Pods Are required for UI SDK
 ```XML
@@ -64,33 +48,66 @@ pod 'ZVActivityIndicatorView', '0.1.2'
 ```
 * Run pod install after setting up pods in your project.
 
-## Configuration
-- Place required keys in Channelize-Info.plist, we already created in API SDK configuration
-- Following keys are Required
-* MAP_API_KEY of String type for location Messages
-* GIPHY_API_KEY for Sticker and GIF Messages
+## Required Files
+You need to create `.plist` file with name as `Channelize-Info.plist`, and put following keys
+**Note: If you don't want location messages, you are not required to set `MAP_API_KEY`. But you have to disable location messages as given in this section. Also same as if you don't stickers or gif messages, you are not required to set `GIPHY_API_KEY`.But you have to disable sticker and gif messages
 
-## Integration
+```xml
+<key>MAP_API_KEY</key>
+<string>xxxx Map Key xxxx</string>
+<key>PUBLIC_KEY</key>
+<string>xxxx PublicKey xxxx</string>
+<key>API_URL</key>
+<string>xxxx API URL xxxxx </string>
+<key>MQTT_URL</key>
+<string>xxxxxxx MQTT URL xxxxxx</string>
+<key>GIPHY_API_KEY</key>
+<string>xxxx GIPHY API Key xxxx</string>
+```
+You also need to create a .string file with name as "CHLocalizable.strings" in your project directory. Copy all entries from this file and change them according to you.
+[CHLocalizable.strings](https://github.com/ChannelizeIO/Channelize-iOS/blob/master/CHLocalizable.strings)
 
-Integrate UI SDK:
-1.To set up your custom UI option, you can create a class in your project and can initialize below all variables which you need to change. Initialize this class once most preferred in didFinishLaunchingWithOptions in AppDelegate.swift.
-For e.g
-```swift 
-class CustomUi {
-    open static func setUIVariables() {
-    /* Set variables in this Function
-    }
+## App Permission
+Make sure you have the following permissions in your Info.plist file.
+- NSCameraUsageDescription is for camera permission. If you don't want image messages and your app is not using any camera functionality, then remove this key from info.plist file. Same goes for all other keys
+- NSLocationAlwaysUsageDescription -> For location for location messages
+- NSLocationWhenInUseUsageDescription -> For location for location messages
+- NSPhotoLibraryUsageDescription -> For photo Library permission for image messages.
+- NSMicrophoneUsageDescription -> For microphone permission to send audio messages.
+```xml
+<key>NSAppTransportSecurity</key>
+  <dict>
+  	<key>NSAllowsArbitraryLoads</key>
+  	<true/>
+  </dict>
+  <key>NSCameraUsageDescription</key>
+  <string>You can take photos to document your job.</string>
+  <key>NSLocationAlwaysUsageDescription</key>
+  <string>This app wants to access your location</string>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>This app wants to access your location</string>
+  <key>NSPhotoLibraryUsageDescription</key>
+  <string>You can select photos to attach to reports.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>This app wants to access your Microphone</string>
+```
+## Configuring
+### Configuring Channelize
+- To configure Channelize you need to add the following code in `didFinishLaunchingWithOptions` function of your project's `AppDelegate.swift` file
+```swift
+Channelize.configure()
+```
+### Login into Channelize
+- To login into Channelize, use following code
+```swift
+Channelize.main.login(username: email, password: password){(user,error) in 
+   guard error == nil else {
+       return }
 }
 ```
-and call this function in didFinishLaunchingWithOptions in AppDelegate.swift file
-```swift
-CustomUi.setUIVariables()
-```
-## Language Strings File
-Please copy the Language String File and translate text according to your needs. Else text will not appear in proper format.
 
 ## Launching Channelize
-To Launch Channelize, please call following code 
+- To launch channelize from your app use following code. Make sure to launch app after user logged in else it will not launch.
 ```swift
 if(Channelize.main.currentUserId() != nil) {
    if let navigationController = UIApplication.shared.keyWindow?.rootViewController as? UINavigationController {
@@ -98,7 +115,6 @@ if(Channelize.main.currentUserId() != nil) {
     }      
 }
 ```
-
 ## Handling Push Notifications 
 To handle Push Notification for Channelize, you need Firebase and its Messaging Framework. Simply add following pods
 ```xml
@@ -164,9 +180,21 @@ func openPrimeMessenger(contentInfo: [AnyHashable : Any]){
     }
             
 ```
+## Customizing UI
 
-
-
+1.To set up your custom UI option, you can create a class in your project and can initialize below all variables which you need to change. Initialize this class once most preferred in `didFinishLaunchingWithOptions` in `AppDelegate.swift`.
+For e.g
+```swift 
+class CustomUi {
+    open static func setUIVariables() {
+    /* Set variables in this Function
+    }
+}
+```
+and call this function in `didFinishLaunchingWithOptions` in `AppDelegate.swift` file
+```swift
+CustomUi.setUIVariables()
+```
 # Various Customizable Options
 1. [Tab Bar Customization](#tab-bar-customization)
 2. [Conversation Screen Customization](#conversation-screen-customization)
