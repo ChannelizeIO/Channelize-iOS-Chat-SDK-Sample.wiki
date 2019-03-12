@@ -72,6 +72,9 @@ Channelize.disconnect()
 Channelize.main.logout()
 ```
 
+## API References 
+
+
 ## Integration 
 
 Here are the few steps that you need to follow for integrating Channelize API with your application. It includes configuring Channelize. 
@@ -107,6 +110,30 @@ Here are the few steps that you need to follow for integrating Channelize API wi
   ```
 
 ## API References
+
+### APIs for Conversations
+
+**Number of Conversations**
+```swift
+CHService.main.getRecentChatCount(completion: {(count,error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your Stuff here
+})
+```
+**Get Recent Conversations**
+- To retrieve a list of all conversations request following API Call
+```swift
+//limit : Number of chats you want to get in one call
+//offset : Index of starting chat like 0,30,etc.
+CHService.main.getChats(limit: 50, offset: 0, completion: {(conversations,error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // Do your stuff here
+})
+```
 
 ### Conversations
 
