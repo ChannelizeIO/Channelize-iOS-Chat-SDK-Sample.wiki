@@ -17,36 +17,47 @@ class ViewController: UIViewController, CHConversationDataDelegate {
         // ...
     }
 
+    // If any change in conversation Object like admin changed,member added, title change etc.
     func didGetChatInfo(conversation: CHConversation?) {
     }
 
+    // Any new message is Recieved
     func didReceiveNewMessage(message: CHMessage?){
     }
 
+    // If any conversation is Deleted
     func didDeleteChat(conversation: CHConversation?){
     }
 
+    // If any Conversation is Cleared
     func didClearChat(conversation: CHConversation?){
     }
 
+    // If any message is deleted
     func didDeleteMessage(conversation: CHConversation?){
     }
 
+    // If any member is added in Group
     func didMemberAdded(conversation: CHConversation?){
     }
 
+    // If any member is removed from Group
     func didMemberRemoved(conversation: CHConversation?){
     }
 
+    // If admin is added in group
     func didAdminAdded(conversationId:String?, isAdmin:Bool, userId:String?){
     }
 
+    // If any message is mark as read
     func didMarkAsRead(messageId:String?,conversationId:String?,userId:String?,status:Int?,isMe:Bool){
     }
 
+    // if Typing status is changed
     func didChangeTypingStatus(conversationId:String?,userId:String?,isTyping:Bool){
     }
 
+    // If messages are deleted
     func didMessagesDeleted(messageIds:[String],topic:String){
     }
 }
