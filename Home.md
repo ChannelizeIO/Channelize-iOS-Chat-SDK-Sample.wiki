@@ -23,7 +23,9 @@ After the successful payment at https://channelize.io/pricing you'll get the API
 
 3. Extract these files, you will get framework files.
 4. Copy and paste these in your project directory.
-5. Drag and drop it in the Embedded Binaries section of your project
+5. Put these in the Embedded Binaries section of your project as shown
+
+ ![](https://i.imgur.com/SaO4MMS.gif)
 
 ## Integration
 1. [Click Here if you Have Purchase only API SDK](https://github.com/ChannelizeIO/Channelize-iOS/wiki/Channelize-API-SDK-Integration)
