@@ -69,6 +69,8 @@ You need to create `.plist` file with name as `Channelize-Info.plist`, and put f
 You also need to create a .string file with name as "CHLocalizable.strings" in your project directory. Copy all entries from this file and change them according to you.
 [CHLocalizable.strings](https://github.com/ChannelizeIO/Channelize-iOS/blob/master/CHLocalizable.strings)
 
+![](https://i.imgur.com/moT4qqh.gif)
+
 ## App Permission
 Make sure you have the following permissions in your Info.plist file.
 - NSCameraUsageDescription is for camera permission. If you don't want image messages and your app is not using any camera functionality, then remove this key from info.plist file. Same goes for all other keys
