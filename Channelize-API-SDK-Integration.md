@@ -7,9 +7,10 @@ The following documentation is built to help you with integration of our iOS API
 2. [Pod Installation](#pod-installation)
 3. [Required Files](#required-files)
 4. [App Permission](#app-permission)
-5. [Configuring and Connecting](#configuring-and-connecting)
-6. [API references](#aPI-references)
-7. [Real Time Updates](#real-time-updates) 
+5. [Using SDK Method and Properties](#using-sdk-method-and-properties)
+6. [Configuring and Connecting](#configuring-and-connecting)
+7. [API references](#aPI-references)
+8. [Real Time Updates](#real-time-updates) 
 
 ## Dependencies
 **Requirements** Before we begin, please do make sure that
@@ -65,6 +66,14 @@ Make sure following app permissions are in your app info.plist file
   	<true/>
   </dict>
 ```
+
+## Using SDK Method and Properties
+
+**Note: Where ever you want to use Channelize, please import following
+```swift
+import Channelize_API
+```
+
 ## Configuring and Connecting
 
 ## Configuring Channelize
