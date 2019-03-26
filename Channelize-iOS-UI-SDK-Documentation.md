@@ -13,10 +13,11 @@ Install and configure iOS UI SDK
 2. [Pods Installation](#pods-installation)
 3. [Required Files](#required-files)
 4. [App Permission](#app-permission)
-5. [Configuring](#configuring)
-6. [Launching Channelize](#launching-channelize)
-7. [Handling Push Notifications](#handling-push-notification)
-8. [Customizing UI](#customizing-ui)
+5. [Using SDKs Method and Properties](#using-sdks-method-and-properties)
+6. [Configuring](#configuring)
+7. [Launching Channelize](#launching-channelize)
+8. [Handling Push Notifications](#handling-push-notification)
+9. [Customizing UI](#customizing-ui)
 
 ## Dependencies
 ### Requirement
@@ -82,13 +83,16 @@ Make sure you have the following permissions in your Info.plist file.
   <key>NSMicrophoneUsageDescription</key>
   <string>This app wants to access your Microphone</string>
 ```
-## Configuring
+
+## Using SDKs Method and Properties
 
 **Note: Where ever you want to use Channelize, please import following
 ```swift
 import Channelize
 import Channelize_API
 ```
+
+## Configuring
 
 ### Configuring Channelize
 - To configure Channelize you need to add the following code in `didFinishLaunchingWithOptions` function of your project's `AppDelegate.swift` file
