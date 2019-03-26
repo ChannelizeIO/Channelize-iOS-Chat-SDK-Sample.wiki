@@ -34,7 +34,7 @@ target 'YourProject' do
   pod 'ChannelizeAPI'
 end
 ```
-And then install the SendBird framework through CocoaPods.
+And then install the Channelize API framework through CocoaPods.
 ```xml
 pod install
 ```
