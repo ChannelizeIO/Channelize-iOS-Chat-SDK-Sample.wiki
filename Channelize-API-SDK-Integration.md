@@ -20,13 +20,30 @@ The following documentation is built to help you with integration of our iOS API
 4. Swift 4 / 4.1
 
 ## Pod Installation
-To use API SDK you need to install following pods
+
+If you've never used CocoaPods for a Xcode project, open a terminal window, move to your project directory, and then create a Podfile by running the following command.
 ```xml
-pod 'MQTTClient', '0.14.0'
-pod 'MQTTClient/Websocket'
-pod 'Alamofire', '4.7.3'
-pod 'AlamofireObjectMapper', '5.1.0'
+pod init
 ```
+Add the following lines to the Podfile.
+```xml
+platform :ios, '9.0'
+
+target 'YourProject' do
+  use_frameworks!
+  pod 'ChannelizeAPI'
+end
+```
+And then install the SendBird framework through CocoaPods.
+```xml
+pod install
+```
+
+If you are already using CocoaPods then add the following pod
+```xml
+pod 'ChannelizeAPI'
+```
+
 ## Required Files
 You need create an .plist file with name as "Channelize-Info.plist" and place following keys 
 
