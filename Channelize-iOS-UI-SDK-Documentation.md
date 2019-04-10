@@ -166,13 +166,7 @@ func openPrimeMessenger(contentInfo: [AnyHashable : Any]){
                 if let data = try? JSONSerialization.jsonObject(with: jsonData, options:    []) as! [String:Any]{
                     if(data["recipientId"] as! String == Channelize.main.currentUserId()!){
                         if let navigationController = UIApplication.shared.keyWindow?.rootViewController as? UINavigationController{
-                            if(baseController == nil){
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-                                    CHMain.instance.launchApp(navigationController: navigationController, data: contentInfo)
-                                }
-                            }else{
-                                CHMain.instance.launchApp(navigationController: navigationController, data: contentInfo)
-                            }
+                            CHMain.instance.launchApp(navigationController: navigationController, data: contentInfo)
                         }
                     }
                 }
