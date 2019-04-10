@@ -18,7 +18,7 @@ The following documentation is built to help you with integration of our iOS API
 1. Your application is built on iOS 9.0 or above.
 2. Since Channelize SDK as of now only supports Version 9.0 or higher.
 3. You have Xcode 9.4.1 or later as your IDE to install and run Channelize SDK on iOS.
-4. Swift 4 / 4.1
+4. Swift 4 / 4.1 / 4.2
 
 ## Pod Installation
 
