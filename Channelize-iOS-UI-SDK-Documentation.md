@@ -24,7 +24,7 @@ Install and configure iOS UI SDK
 Before we begin, please do make sure that
 * Your application is built on iOS 9.0 or above. Since Channelize SDK as of now only supports Version 9.0 or higher.
 * You have Xcode 9.4.1 or later as your IDE to install and run Channelize SDK on iOS.
-* Swift 4 / 4.1
+* Swift 4 / 4.1 / 4.2
 
 ## Pods Installation
 * You need to install few dependency pods just after you are done copying SDK in you project otherwise the project will not compile.
