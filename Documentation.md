@@ -4,9 +4,10 @@ The Channelize SDK can be installed using the following method	The Channelize SD
 
 Firstly, you will need to register on Channelize: https://channelize.io/pricing	Firstly, you will need to register on Channelize: https://channelize.io/pricing
 
- After the successful payment at https://channelize.io/pricing you'll get the framework file file that will contains the all messaging and other feature of channelize.io.	
+ After the successful payment at https://channelize.io/pricing you'll get the zip file file that will contains the all messaging and other feature of channelize.io.	
 
-- Download the `channelize.framework` file.	
+- Extract Zip File
+- You will get the `PrimeMessenger.framework` file.	
 - Copy and paste it in your project directory.	
 - Drag and drop it in the `Embedded Binaries` section of your project as described in the below image. 	
 
