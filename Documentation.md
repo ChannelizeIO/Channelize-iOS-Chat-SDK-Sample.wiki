@@ -51,7 +51,7 @@ https://github.com/ChannelizeIO/Channelize-iOS/blob/master/demo/Assests/framwork
 
   ## Configuration	
 
-   **Step 1** - Create a file with name PrimeMessenger-Info.plist or download already created file from here[Config File](https://github.com/ChannelizeIO/Channelize-iOS/blob/master/demo/demo/PrimeMessenger-Info.plist)	
+   **Step 1** - Create a file with name PrimeMessenger-Info.plist or download already created file from here [Config File](https://github.com/ChannelizeIO/Channelize-iOS/blob/master/demo/demo/PrimeMessenger-Info.plist)	
 
    **Step 2** - Place all the required keys in the PrimeMessenger-Info.plist file.	
 
