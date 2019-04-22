@@ -124,8 +124,16 @@ CHService.main.getRecentChatCount(params:[String:Any],completion: {(count,error)
 **Get Recent Conversations**
 - To retrieve a list of all conversations request following API Call
 ```swift
-//limit : Number of chats you want to get in one call
-//offset : Index of starting chat like 0,30,etc.
+/// Below parameters are to be passed as [String:Any]
+/*
+isGroup : Bool => For groups only
+includeDeleted : Bool => If you want to include deleted conversations
+includeOnlyActive : Bool => For Groups if you want to include only Active Groups
+sort : String => Type of Sorting
+include : String => user,memberLists etc
+limit : String => Number of chats you want to get in one call
+skip : String => For pagination. Index of starting chat like 0,30,etc.
+*/ 
 CHService.main.getChats(params:[String:Any], completion: {(conversations,error) in
     if let error = error {
         return print(error.localizedDescription)
@@ -133,6 +141,7 @@ CHService.main.getChats(params:[String:Any], completion: {(conversations,error) 
     // Do your stuff here
 })
 ```
+
 **Get Conversation With a particular user**
 - To get conversation with a particular User, make following API request
 ```swift
