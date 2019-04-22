@@ -146,7 +146,7 @@ CHService.main.getChat(with: USER_ID, completion: {(conversation,error) in
 **Get Conversation of conversation id**
 - To get conversation with a particular id, make following API request
 ```swift
-CHService.main.getChat(of: CHAT_ID, completion: {(conversation,error) in
+CHService.main.getChat(of: CONVERSATION_ID, completion: {(conversation,error) in
     if let error = error {
         return print(error.localizedDescription)
     }
@@ -178,7 +178,7 @@ conversation.delete(){(status, error) in
 **Get total Number of groups Count**
 - To get total number of groups, make following API request
 ```swift
-CHService.main.getGroupsCount(completion: {(groupsCount) in
+CHService.main.getGroupsCount(params:[String:Any],completion: {(groupsCount) in
     if let error = error {
         return print(error.localizedDescription)
     }
@@ -191,7 +191,7 @@ CHService.main.getGroupsCount(completion: {(groupsCount) in
 ```swift
 //limit: Numbers of groups list in one call
 //offset: Starting index for groups list call
-CHService.main.getGroups(limit: LIMIT, offset: OFFSET, completion: {(conversations,error) in
+CHService.main.getGroups(params:[String:Any], completion: {(conversations,error) in
     if let error = error {
         return print(error.localizedDescription)
     }
