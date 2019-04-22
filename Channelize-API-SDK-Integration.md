@@ -397,9 +397,8 @@ CHService.main.forwardMessage(params: params, completion: {[weak self] (status) 
 **Retrieve a list of all or certain users**
 
   - For getting the total number of user you can request the following call - 
-
    ```swift
-    CHService.main.getUserCount() {(count, error) in    
+    CHService.main.getUserCount(params:[String:Any]) {(count, error) in    
         if let error = error {
             return print(error.localizedDescription)
         }    
@@ -410,6 +409,8 @@ CHService.main.forwardMessage(params: params, completion: {[weak self] (status) 
   - You can also retrieve a list of group conversations in Channelize application by requesting the following call.
 
   ```swift
+  @Params Required
+  -> As a [String:Any] object containing all filters you want to apply
     CHService.main.getUsers(limit: defaultLimit, offset: offset){(users, error) in
         if let error = error {
             return print(error.localizedDescription)
@@ -421,7 +422,8 @@ CHService.main.forwardMessage(params: params, completion: {[weak self] (status) 
 **Retrieve a list of all or certain online users**
 
   - You can also retrieve a list of group conversations in Channelize application by requesting the following call.
-
+  @Params Required
+  -> As a [String:Any] object containing all filters you want to apply
   ```swift
     CHService.main.getOnlineUsers {(onlineUsers, error) in 
         if let error = error {
@@ -434,7 +436,6 @@ CHService.main.forwardMessage(params: params, completion: {[weak self] (status) 
 **Retrieve a user using `user id`**
 
   - You can also retrieve a user using it's `user_id` in Channelize application by requesting the following call.
-
   ```swift
     CHService.main.getUser(with: USER_ID) {(user, error) in
         if let error = error {
@@ -448,8 +449,10 @@ CHService.main.forwardMessage(params: params, completion: {[weak self] (status) 
 **Retrieve a list of all or certain blocked users in an application**
 
   - You can also retrieve a list of all blocked users in Channelize application by requesting the following call. The method returns a list of User objects which contain information about blocked users.
+  @Params Required
+  -> As a [String:Any] object containing all filters you want to apply
   ```swift
-    CHService.main.getBlockedUsers(){ (users, error) in
+    CHService.main.getBlockedUsers(params:[String:Any]){ (users, error) in
        guard error == nil else {    // Error.
           return
        }
