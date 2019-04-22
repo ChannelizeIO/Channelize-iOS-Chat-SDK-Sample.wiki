@@ -114,7 +114,7 @@ Channelize.main.logout()
 
 **Number of Conversations**
 ```swift
-CHService.main.getRecentChatCount(completion: {(count,error) in
+CHService.main.getRecentChatCount(params:[String:Any],completion: {(count,error) in
     if let error = error {
         return print(error.localizedDescription)
     }
@@ -126,7 +126,7 @@ CHService.main.getRecentChatCount(completion: {(count,error) in
 ```swift
 //limit : Number of chats you want to get in one call
 //offset : Index of starting chat like 0,30,etc.
-CHService.main.getChats(limit: 50, offset: 0, completion: {(conversations,error) in
+CHService.main.getChats(params:[String:Any], completion: {(conversations,error) in
     if let error = error {
         return print(error.localizedDescription)
     }
