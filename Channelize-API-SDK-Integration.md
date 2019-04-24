@@ -262,6 +262,30 @@ conversation.addMembers(userIds: [USER_IDS_OF_MEMBER], completion: {(status,erro
 })
 ```
 
+**Getting Message Count of A Conversation**
+
+#### Through conversation Object
+```swift
+conversation.getMessageCount(completion: {(count,error) in
+    guard error == nil else {
+        return debugPrint(error.debugDescription)
+    }
+    // DO_YOUR_STUFF_HERE
+    
+})
+```
+#### Through Direct API Call
+```swift
+//Params Required :- 
+1.CHAT_ID(String,Required)
+2.QUERY_FILTER_OBJECT(QueryBuilder.ConversationMessageCountFilters,required)
+
+CHService.main.getMessageCount(queryFilter: QUERY_FILTER_OBJECT, chatId: CHAT_ID, completion: {[weak self]
+    (count,error) in
+    // DO_YOUR_STUFF_HERE 
+})
+```
+
 ### Groups APIs
 **Get total Number of groups Count**
 - To get total number of groups, make following API request
