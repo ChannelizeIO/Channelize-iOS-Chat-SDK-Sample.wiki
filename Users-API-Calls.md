@@ -20,7 +20,7 @@ CHService.main.getFriendsCounts(queryFilter: friendsCountQuery, completion: {(co
 })
 ```
 
-**Getting All Users**
+### Getting All Users
 ```swift
 /*
 Parameters Required:
@@ -40,7 +40,7 @@ CHService.main.getUsers(queryFilter: userQuery, completion: {(users,error) in
 })
 ```
 
-**Getting All Friends List**
+### Getting All Friends List
 ```swift
 /*
 Parameters Required:
@@ -59,7 +59,7 @@ CHService.main.getFriends(queryFilter: friendsQuery, completion: {(friends,error
 })
 ```
 
-**Getting Blocked User Count**
+### Getting Blocked User Count
 ```swift
 /*
 Parameters Required:
@@ -73,7 +73,7 @@ CHService.main.getBlockedUsersCount(queryFilter: blockUserCountFilter, completio
 })
 ```
 
-**Getting Blocked User**
+### Getting Blocked User
 ```swift
 /*
 Parameters Required:
@@ -94,7 +94,8 @@ CHService.main.getBlockedUsers(queryFilter: blockUserFilter, completion: {(users
 })
 ```
 
-**Blocking A User**
+### Blocking A User
+
 User’s have the ability to block/unblcok other users, allowing them to have a sense of privacy and security around the kinds of people that they interact with. If User A blocks User B:
       - User B can not create a conversation with User A & vice versa.
       - User B can not send messages to User A & vice versa, if a conversation already exists between the two. 
