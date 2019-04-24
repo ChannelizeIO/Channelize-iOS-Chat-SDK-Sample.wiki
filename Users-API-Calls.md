@@ -131,3 +131,17 @@ CHService.main.getUser(with: USER_ID) {(user, error) in
    //Do your stuff here
 }
   ```
+
+### Setting User Online
+```swift
+Channelize.setUserOnline(completion: {(status,error) in
+
+})
+```
+
+### Setting User Offline
+```swift
+Channelize.setUserOffline(completion: {(status,error) in
+
+})
+```
