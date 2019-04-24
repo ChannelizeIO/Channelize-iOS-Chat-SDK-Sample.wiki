@@ -31,7 +31,7 @@ conversation.addMembers(userIds: [USER_IDS_OF_MEMBER], completion: {(status,erro
 })
 ```
 
-## Removing Members from A Group Conversation
+### Removing Members from A Group Conversation
 ```swift
 /*
 Parameters Required
@@ -46,7 +46,7 @@ conversation.removeMembers(userIds: [Members_Ids], completion: {(status,error) i
 })
 ```
 
-## Leaving A Conversation group
+### Leaving A Conversation group
 
 ```swift
 conversation.leave(completion: {(status,error) in
@@ -56,7 +56,7 @@ conversation.leave(completion: {(status,error) in
 })
 ```
 
-## Making A Member admin of a group Conversation
+### Making A Member admin of a group Conversation
 
 ```swift
 conversation.makeAdmin(userIds: "USER_ID_OF_MEMBER", completion: {(status,error) in
