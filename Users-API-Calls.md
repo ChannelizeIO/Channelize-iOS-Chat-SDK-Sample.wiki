@@ -86,7 +86,9 @@ blockUserFilter.isOnline = true
 blockUserFilter.search = "Query"
 // [Optional] Sorting order
 blockUserFilter.sort = .DESC
+// [Optional]
 blockUserFilter.limit = 30
+//  [Optional]
 blockUserFilter.skip = 0
 
 CHService.main.getBlockedUsers(queryFilter: blockUserFilter, completion: {(users,error) in
@@ -142,6 +144,24 @@ Channelize.setUserOnline(completion: {(status,error) in
 ### Setting User Offline
 ```swift
 Channelize.setUserOffline(completion: {(status,error) in
+
+})
+```
+
+### Updating User Settings
+```swift
+// Parameter Required -> UserSettingQueryFilter
+let settingsQuery = QueryBuilder().createUserSettingsQuery()
+// [Optional] If you want to update the user name
+settingsQuery.title = "new Name"
+// [Optional] New profile picture url of the user that need to be update.
+settingsQuery.profileImage = imageData
+// [Optional] True if you want to enable notifications otherwise false.
+settingsQuery.enableNotifications = true
+ // [Optional] True, if you want to make user visible otherwise false.
+settingsQuery.visibility = true
+
+Channelize.updateUserSettings(userSettingQuery: settingsQuery,completion: {(user,error) in 
 
 })
 ```
