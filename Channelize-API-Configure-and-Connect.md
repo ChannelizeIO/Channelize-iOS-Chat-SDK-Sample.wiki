@@ -39,3 +39,17 @@ To logout from Channelize server, please add following code, where you want user
 ```swift
 Channelize.main.logout()
 ```
+
+### Push Notification Settings
+To receive Push Notification in your app, you have to register a token to Channelize server. Configure firebase in your app and register the token
+
+#### Registering FCM Token
+To register fcm token, call following API Code.You can also update the token through this API Call
+```swift
+Channelize.updateToken(token: TOKEN_STRING)
+```
+### Deleting FCM Token
+To delete a token w.r.t a user, make following API Call
+```swift
+Channelize.deleteToken()
+```
