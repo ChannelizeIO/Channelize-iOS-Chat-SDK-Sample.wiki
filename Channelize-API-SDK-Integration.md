@@ -173,7 +173,8 @@ conversation.clear(){(status, error) in
 }
 ```
 
-*Conversation Actions*
+# Conversation Actions
+
 You can perform various actions related to a Conversation like deleting,clearing,adding members, removing members, making a member admin of a group etc. All these action will be performed using a conversation object.
 
 List of Actions you can perform are
@@ -185,6 +186,79 @@ conversation.delete(completion: {(status,error) in
        return print(error.localizedDescription)
     }
     // DO_YOUR_STUFF_HERE
+})
+```
+**Marking All Messages Read**
+```swift
+conversation.markAllMessagesAsRead()
+```
+
+**Getting A conversation Messages**
+```swift
+
+```
+
+**Clearing A Conversation**
+```swift
+conversation.clear(completion: {(status,error) in
+                        
+})
+```
+**Deleting A Conversation**
+```swift
+conversation.delete(completion: {(status,error) in
+                        
+})
+```
+
+**Leaving A Conversation**
+```swift
+conversation.leave(completion: {(status,error) in
+    guard error == nil else {
+        return
+    }  
+})
+```
+**Changing A Conversation Title**
+```swift
+conversation.changeTitle(title: title!, completion: {(chat,error) in
+    guard error == nil else {
+        return print(error?.localizedDescription)
+    }
+    // DO_YOUR_STUFF_HERE
+})
+```
+
+**Removing Members from A Group Conversation**
+```swift
+conversation.removeMembers(userIds: [user.id], completion: {(status,error) in
+    if(status){
+        // Member Removed
+    }else{
+        // Operation Failed
+    }
+})
+```
+
+**Making A Member admin of a group Conversation**
+```swift
+conversation.makeAdmin(userIds: USER_ID_OF_MEMBER, completion: {(status,error) in
+    if(status){
+        // Operation Successful
+    }else{
+        // Operation Failed
+    }
+})
+```
+
+**Adding Members to a group Conversation**
+```swift
+conversation.addMembers(userIds: [USER_IDS_OF_MEMBER], completion: {(status,error) in
+    if(status){
+        // Members Added
+    }else{
+        // Operation Failed
+    }
 })
 ```
 
