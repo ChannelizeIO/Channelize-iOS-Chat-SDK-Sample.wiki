@@ -523,44 +523,97 @@ CHService.main.forwardMessage(params: params, completion: {[weak self] (status) 
 ```
 ### Users
 
-**Retrieve a list of all or certain users**
+**Getting Total Users Count**
+```swift
+/*
+Parameters Required:
+1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetUserCountFilters,Required)
+*/
+CHService.main.getUserCounts(queryFilter: QUERY_FILTER_OBJECT, completion: {(count,error) in
+    // DO_YOUR_STUFF_HERE
+})
+```
 
-  - For getting the total number of user you can request the following call - 
-   ```swift
-    CHService.main.getUserCount(params:[String:Any]) {(count, error) in    
-        if let error = error {
-            return print(error.localizedDescription)
-        }    
-        //Do your stuff here
-     }
-  ```
+**Getting Friends Count**
+```swift
+/*
+Parameters Required:
+1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetFriendsCountFilters,Required)
+*/
+CHService.main.getFriendsCounts(queryFilter: QUERY_FILTER_OBJECT, completion: {(count,error) in
+    // DO_YOUR_STUFF_HERE
+})
+```
 
-  - You can also retrieve a list of group conversations in Channelize application by requesting the following call.
+**Getting All Users**
+```swift
+/*
+Parameters Required:
+1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetUserFilters,Required)
+*/
+CHService.main.getUsers(queryFilter: QUERY_FILTER_OBJECT, completion: {(users,error) in
+    // DO_YOUR_STUFF_HERE
+})
+```
 
-  ```swift
-  @Params Required
-  -> As a [String:Any] object containing all filters you want to apply
-    CHService.main.getUsers(limit: defaultLimit, offset: offset){(users, error) in
-        if let error = error {
-            return print(error.localizedDescription)
-        }    
-        //Do your stuff here
-     }
-  ```
+**Getting All Friends List**
+```swift
+/*
+Parameters Required:
+1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetFriendsFilters,Required)
+*/
+CHService.main.getFriends(queryFilter: QUERY_FILTER_OBJECT, completion: {(friends,error) in
+    // DO_YOUR_STUFF_HERE
+})
+```
 
-**Retrieve a list of all or certain online users**
+**Getting Blocked User Count**
+```swift
+/*
+Parameters Required:
+1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetBlockedUserCountFilters,Required)
+*/
+CHService.main.getBlockedUsersCount(queryFilter: query, completion: {(count,error) in
+// DO_YOUR_STUFF_HERE
+})
+```
 
-  - You can also retrieve a list of group conversations in Channelize application by requesting the following call.
-  @Params Required
-  -> As a [String:Any] object containing all filters you want to apply
-  ```swift
-    CHService.main.getOnlineUsers {(onlineUsers, error) in 
-        if let error = error {
-            return print(error.localizedDescription)
-        }    
-        //Do your stuff here
-     }
-  ```
+**Getting Blocked User**
+```swift
+/*
+Parameters Required:
+1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetBlockedUserFilters,Required)
+*/
+CHService.main.getBlockedUsers(queryFilter: query, completion: {(users,error) in
+// DO_YOUR_STUFF_HERE
+})
+```
+
+**Blocking A User**
+User’s have the ability to block/unblcok other users, allowing them to have a sense of privacy and security around the kinds of people that they interact with. If User A blocks User B:
+      - User B can not create a conversation with User A & vice versa.
+      - User B can not send messages to User A & vice versa, if a conversation already exists between the two. 
+      - Note that these rules do not apply to Group Conversations
+```swift
+/*
+Parameters Requires:
+1. USER_ID :- (String,Required) User Id of the user to block
+*/
+CHService.main.blockUser(userId: USER_ID, completion: {(status,error) in
+    
+})
+```
+
+**UnBlocking A User**
+```swift
+/*
+Parameters Requires:
+1. USER_ID :- (String,Required) User Id of the user to block
+*/
+CHService.main.unblockUser(userId: USER_ID, completion: {(status,error) in
+    
+})
+```
 
 **Retrieve a user using `user id`**
 
@@ -572,20 +625,6 @@ CHService.main.forwardMessage(params: params, completion: {[weak self] (status) 
         }    
         //Do your stuff here
      }
-  ```
-
-
-**Retrieve a list of all or certain blocked users in an application**
-
-  - You can also retrieve a list of all blocked users in Channelize application by requesting the following call. The method returns a list of User objects which contain information about blocked users.
-  @Params Required
-  -> As a [String:Any] object containing all filters you want to apply
-  ```swift
-    CHService.main.getBlockedUsers(params:[String:Any]){ (users, error) in
-       guard error == nil else {    // Error.
-          return
-       }
-    }
   ```
 
 **Blocking/Unblocking**
@@ -635,52 +674,6 @@ Channelize.updateUserSettings(params: [String : Any], completion: {(user,error) 
             //Do your stuff
         })
 ```
-
-**Getting Total Users Count**
-```swift
-/*
-Parameters Required:
-1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetUserCountFilters,Required)
-*/
-CHService.main.getUserCounts(queryFilter: QUERY_FILTER_OBJECT, completion: {(count,error) in
-    // DO_YOUR_STUFF_HERE
-})
-```
-
-**Getting Friends Count**
-```swift
-/*
-Parameters Required:
-1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetFriendsCountFilters,Required)
-*/
-CHService.main.getFriendsCounts(queryFilter: QUERY_FILTER_OBJECT, completion: {(count,error) in
-    // DO_YOUR_STUFF_HERE
-})
-```
-
-**Getting All Users**
-```swift
-/*
-Parameters Required:
-1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetUserFilters,Required)
-*/
-CHService.main.getUsers(queryFilter: QUERY_FILTER_OBJECT, completion: {(users,error) in
-    // DO_YOUR_STUFF_HERE
-})
-```
-
-**Getting All Friends List**
-```swift
-/*
-Parameters Required:
-1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetFriendsFilters,Required)
-*/
-CHService.main.getFriends(queryFilter: QUERY_FILTER_OBJECT, completion: {(friends,error) in
-    // DO_YOUR_STUFF_HERE
-})
-```
-
-
 ## Real Time Updates
 - To handle real time Updates using MQTT, please refer to this page
 https://github.com/ChannelizeIO/Channelize-iOS/wiki/MQTT-Subscriber-Setup-with-Channelize-API-SDK
