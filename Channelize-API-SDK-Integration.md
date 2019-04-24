@@ -286,6 +286,34 @@ CHService.main.getMessageCount(queryFilter: QUERY_FILTER_OBJECT, chatId: CHAT_ID
 })
 ```
 
+**Getting Messages of A Conversation**
+##### Using conversation Object
+```swift
+/*Params Required
+1. QUERY_FILTER_OBJECT :- (QueryBuilder.ConversationMessagesFilter,Required)
+*/
+conversation.getMessages(queryFilter: QUERY_FILTER, completion: {(messages,error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // DO_YOUR_STUFF_HERE    
+})
+```
+##### Using Direct API Call
+```swift
+/*
+Params Required
+1. QUERY_FILTER_OBJECT :- (QueryBuilder.ConversationMessagesFilter,Required)
+2. CHAT_ID :- (String,Required)
+*/
+CHService.main.getMessages(queryFilter: QUERY_FILTER_OBJECT, chatId: CHAT_ID, completion: {(messages,error) in
+    if let error = error {
+        return print(error.localizedDescription)
+    }
+    // DO_YOUR_STUFF_HERE
+})
+```
+
 ### Groups APIs
 **Get total Number of groups Count**
 - To get total number of groups, make following API request
