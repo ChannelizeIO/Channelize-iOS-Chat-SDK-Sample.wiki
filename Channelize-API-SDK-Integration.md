@@ -276,9 +276,9 @@ conversation.getMessageCount(completion: {(count,error) in
 ```
 #### Through Direct API Call
 ```swift
-//Params Required :- 
+/* Params Required :- 
 1.CHAT_ID(String,Required)
-2.QUERY_FILTER_OBJECT(QueryBuilder.ConversationMessageCountFilters,required)
+2.QUERY_FILTER_OBJECT(QueryBuilder.ConversationMessageCountFilters,required)*/
 
 CHService.main.getMessageCount(queryFilter: QUERY_FILTER_OBJECT, chatId: CHAT_ID, completion: {[weak self]
     (count,error) in
