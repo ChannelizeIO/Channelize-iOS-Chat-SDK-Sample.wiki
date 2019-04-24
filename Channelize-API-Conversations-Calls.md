@@ -73,3 +73,5 @@ CHService.main.getChat(of: CHAT_ID, completion: {(conversation,error) in
     // Do your stuff here
 })
 ```
+
+**Get Member List of a Conversation**
