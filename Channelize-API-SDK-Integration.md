@@ -112,35 +112,33 @@ Channelize.main.logout()
 
 ### APIs for Conversations
 
-**Number of Conversations**
+**Getting Number of Recent Chat Count**
 ```swift
-CHService.main.getRecentChatCount(params:[String:Any],completion: {(count,error) in
-    if let error = error {
-        return print(error.localizedDescription)
-    }
-    // Do your Stuff here
-})
-```
-**Get Recent Conversations**
-- To retrieve a list of all conversations request following API Call
-```swift
-/// Below parameters are to be passed as [String:Any]
 /*
-isGroup : Bool => For groups only
-includeDeleted : Bool => If you want to include deleted conversations
-includeOnlyActive : Bool => For Groups if you want to include only Active Groups
-sort : String => Type of Sorting
-include : String => user,memberLists etc
-limit : String => Number of chats you want to get in one call
-skip : String => For pagination. Index of starting chat like 0,30,etc.
-*/ 
-CHService.main.getChats(params:[String:Any], completion: {(conversations,error) in
-    if let error = error {
-        return print(error.localizedDescription)
+Params Required
+1. QUERY_FILTER :- (QueryBuilder.ConversationCountFilters,Required)
+*/
+
+CHService.main.getRecentChatCount(queryFilter: QUERY_FILTER, completion: {(count,error) in
+    guard error == nil else{
+        return debugPrint(error.debugDescription)
     }
-    // Do your stuff here
+    // DO_YOUR_STUFF_HERE
 })
 ```
+**Getting Recent Conversations**
+```swift
+Params Required
+1. QUERY_FILTER :- (QueryBuilder.ConversationFilters,Required)
+*/
+CHService.main.getChats(queryFilter: QUERY_FILTER, completion: {(conversations,error) in
+    guard error == nil else{
+        return debugPrint(error.debugDescription)
+    }
+    // DO_YOUR_STUFF_HERE
+})
+```
+
 
 **Get Conversation With a particular user**
 - To get conversation with a particular User, make following API request
