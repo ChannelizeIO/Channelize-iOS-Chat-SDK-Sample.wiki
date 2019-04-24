@@ -66,7 +66,7 @@ CHService.main.getChat(with: USER_ID, completion: {(conversation,error) in
 **Get Conversation With a chat id**
 - To get conversation with a particular User, make following API request
 ```swift
-CHService.main.getChat(chatId: CHAT_ID, completion: {(conversation,error) in
+CHService.main.getChat(of: CHAT_ID, completion: {(conversation,error) in
     if let error = error {
         return print(error.localizedDescription)
     }
