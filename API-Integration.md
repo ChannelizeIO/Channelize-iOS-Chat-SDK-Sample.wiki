@@ -1,8 +1,97 @@
 ---
+id: iosSDK-Overview
+title: Api SDK - Overview
+sidebar_label: Overview
+---
+
+The following documentation is built to help you with installing our iOS SDKs into your project.
+
+The Channelize SDK can be installed using the following method
+
+Firstly, you will need to register on Channelize: https://channelize.io/pricing
+
+After the successful payment at https://channelize.io/pricing you'll get the API URLs and Keys to run Channelize into your app.
+
+---
+id: iosSDK-Dependencies
+title: Api SDK - Dependencies
+sidebar_label: Dependencies
+---
+
+## Dependencies
+**Requirements** Before we begin, please do make sure that
+
+1. Your application is built on iOS 9.0 or above.
+2. Since Channelize SDK as of now only supports Version 9.0 or higher.
+3. You have Xcode 9.4.1 or later as your IDE to install and run Channelize SDK on iOS.
+4. Swift 4 / 4.1 / 4.2
+
+---
+id: iosSDK-Files and Pods
+title: Api SDK - Files and Pods
+sidebar_label: Files and Pods
+---
+
+## Pod Installation
+
+If you've never used CocoaPods for a Xcode project, open a terminal window, move to your project directory, and then create a Podfile by running the following command.
+```xml
+pod init
+```
+Add the following lines to the Podfile.
+```xml
+platform :ios, '9.0'
+
+target 'YourProject' do
+  use_frameworks!
+  pod 'ChannelizeAPI'
+end
+```
+And then install the Channelize API framework through CocoaPods.
+```xml
+pod install
+```
+
+If you are already using CocoaPods then add the following pod
+```xml
+pod 'ChannelizeAPI'
+```
+
+## Required Files
+You need create an .plist file with name as "Channelize-Info.plist" and place following keys 
+
+```xml
+<key>PUBLIC_KEY</key>
+<string>xxxx PublicKey xxxx</string>
+<key>API_URL</key>
+<string>xxxx API URL xxxxx </string>
+<key>MQTT_URL</key>
+<string>xxxxxxx MQTT URL xxxxxx</string>
+```
+
+## App Permission
+Make sure following app permissions are in your app info.plist file
+```xml
+<key>NSAppTransportSecurity</key>
+  <dict>
+  	<key>NSAllowsArbitraryLoads</key>
+  	<true/>
+  </dict>
+```
+
+## Using SDK Method and Properties
+
+**Note: Where ever you want to use Channelize, please import following
+```swift
+import Channelize_API
+```
+
+---
 id: iosSDK-Configuration
 title: Api SDK - Configuration
 sidebar_label: Configuration
 ---
+
 # Configuring and Connecting to Channelize
 
 ### Configuring Channelize
