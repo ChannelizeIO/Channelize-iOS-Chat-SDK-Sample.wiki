@@ -172,16 +172,21 @@ conversation.clear(){(status, error) in
     // Do your stuff here
 }
 ```
+
+*Conversation Actions*
+You can perform various actions related to a Conversation like deleting,clearing,adding members, removing members, making a member admin of a group etc. All these action will be performed using a conversation object.
+
+List of Actions you can perform are
+
 **Deleting a Conversation**
-- To delete a conversation, make following API request using a conversation object.
 ```swift
-conversation.delete(){(status, error) in
-    if let error = error {
-        return print(error.localizedDescription)
+conversation.delete(completion: {(status,error) in 
+    if let error = error{
+       return print(error.localizedDescription)
     }
-    // Do your stuff here
-}
-``` 
+    // DO_YOUR_STUFF_HERE
+})
+```
 
 ### Groups APIs
 **Get total Number of groups Count**
