@@ -20,6 +20,7 @@ let params:[String:Any] = [
 CHService.main.sendMessage(messageType:CHMessageType,params:[String:Any],text:String?,thumbnailData:Data?,fileData:Data?,conversation:CHConversation?,completion: {(message,error) in 
 
 )
+```
 
 ### Forwarding A Message
 To forward a Message, make API call
