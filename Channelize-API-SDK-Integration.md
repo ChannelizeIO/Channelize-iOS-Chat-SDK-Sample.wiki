@@ -636,6 +636,51 @@ Channelize.updateUserSettings(params: [String : Any], completion: {(user,error) 
         })
 ```
 
+**Getting Total Users Count**
+```swift
+/*
+Parameters Required:
+1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetUserCountFilters,Required)
+*/
+CHService.main.getUserCounts(queryFilter: QUERY_FILTER_OBJECT, completion: {(count,error) in
+    // DO_YOUR_STUFF_HERE
+})
+```
+
+**Getting Friends Count**
+```swift
+/*
+Parameters Required:
+1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetFriendsCountFilters,Required)
+*/
+CHService.main.getFriendsCounts(queryFilter: QUERY_FILTER_OBJECT, completion: {(count,error) in
+    // DO_YOUR_STUFF_HERE
+})
+```
+
+**Getting All Users**
+```swift
+/*
+Parameters Required:
+1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetUserFilters,Required)
+*/
+CHService.main.getUsers(queryFilter: QUERY_FILTER_OBJECT, completion: {(users,error) in
+    // DO_YOUR_STUFF_HERE
+})
+```
+
+**Getting All Friends List**
+```swift
+/*
+Parameters Required:
+1. QUERY_FILTER_OBJECT :- (QueryBuilder.GetFriendsFilters,Required)
+*/
+CHService.main.getFriends(queryFilter: QUERY_FILTER_OBJECT, completion: {(friends,error) in
+    // DO_YOUR_STUFF_HERE
+})
+```
+
+
 ## Real Time Updates
 - To handle real time Updates using MQTT, please refer to this page
 https://github.com/ChannelizeIO/Channelize-iOS/wiki/MQTT-Subscriber-Setup-with-Channelize-API-SDK
