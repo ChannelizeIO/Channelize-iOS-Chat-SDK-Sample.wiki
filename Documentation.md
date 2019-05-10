@@ -200,7 +200,14 @@ if let navigationController = UIApplication.shared.keyWindow?.rootViewController
  ```	
   - For setting up user online and offline 	
  ```swift	
- PrimeMessenger.updateUserStatus(isOnline:true){(status) in}	
+PrimeMessenger.setUserOffline(completion: {(status,error) in
+    if let returnedError = error{
+        print(returnedError.localizedDescription)
+        debugPrint("User status update operation Failed")
+    } else if status != nil{
+        debugPrint("User status update operation Complete")
+    }
+})
  ```	
  ## Note:-	
   - Voip integration required if in case client has Video and voice calls integrated.	
