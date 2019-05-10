@@ -198,7 +198,18 @@ if let navigationController = UIApplication.shared.keyWindow?.rootViewController
     PrimeMessenger.app.openMessenger(navigationController: navigationController, data:data)	
 }	
  ```	
-  - For setting up user online and offline 	
+  - For setting up user online and offline 
+```swift
+PrimeMessenger.setUserOnline(completion: {(status,error) in
+    if let returnedError = error{
+        print(returnedError.localizedDescription)
+        debugPrint("User status update operation Failed")
+    } else if status != nil{
+        debugPrint("User status update operation Complete")
+    }
+})
+```
+	
  ```swift	
 PrimeMessenger.setUserOffline(completion: {(status,error) in
     if let returnedError = error{
