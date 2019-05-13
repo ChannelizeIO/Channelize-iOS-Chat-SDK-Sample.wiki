@@ -24,6 +24,28 @@ import Channelize_API
 import Channelize
 ```
 
+## Files Required
+Following files are required to work Channelize Properly
+1. Channelize-Info.plist
+2. CHLocalizable.strings
+
+### Channelize-Info.plist contents
+
+```swift
+<key>MAP_API_KEY</key>
+<string>GOOGLE_MAP_API_KEY</string>
+<key>PUBLIC_KEY</key>
+<string>Public_Key_of_APP</string>
+<key>GIPHY_API_KEY</key>
+<string>GIPHY_ACCOUNT_KEY</string>
+<key>AGORA_API_KEY</key>
+<string>Agora_Api_Key</string>
+```
+*** Giphy key is required if you want to enable GIF and Sticker Messages
+*** Agora Key is required if you want to enable Voice and Video Call Module
+
+### `CHLocalizable.strings` content
+
 ## Configuring and Connecting
 
 ### Configure Channelize
