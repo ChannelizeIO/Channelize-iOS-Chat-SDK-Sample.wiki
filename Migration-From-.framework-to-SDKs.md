@@ -41,10 +41,11 @@ Following files are required to work Channelize Properly
 <key>AGORA_API_KEY</key>
 <string>Agora_Api_Key</string>
 ```
-*** Giphy key is required if you want to enable GIF and Sticker Messages
-*** Agora Key is required if you want to enable Voice and Video Call Module
+**Note**
+1. Giphy key is required if you want to enable GIF and Sticker Messages
+2. Agora Key is required if you want to enable Voice and Video Call Module
 
-### `CHLocalizable.strings` content
+### CHLocalizable.strings content
 
 ## Configuring and Connecting
 
