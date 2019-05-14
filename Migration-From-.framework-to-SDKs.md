@@ -28,28 +28,56 @@ import Channelize_API
 import Channelize
 ```
 
-## Files Required
+## Required Files
+ 
 Following files are required to work Channelize Properly
 1. Channelize-Info.plist
 2. CHLocalizable.strings
 
-### Channelize-Info.plist contents
+You need to create `.plist` file with name as `Channelize-Info.plist`, and put following keys
+**Note: If you don't want location messages, you are not required to set `MAP_API_KEY`. But you have to disable location messages as given in this section. Also same as if you don't stickers or gif messages, you are not required to set `GIPHY_API_KEY`.But you have to disable sticker and gif messages
 
-```swift
+```xml
 <key>MAP_API_KEY</key>
-<string>GOOGLE_MAP_API_KEY</string>
+<string>xxxx Map Key xxxx</string>
 <key>PUBLIC_KEY</key>
-<string>Public_Key_of_APP</string>
+<string>xxxx PublicKey xxxx</string>
 <key>GIPHY_API_KEY</key>
-<string>GIPHY_ACCOUNT_KEY</string>
+<string>xxxx GIPHY API Key xxxx</string>
 <key>AGORA_API_KEY</key>
-<string>Agora_Api_Key</string>
+<string>xxxxxxAGORA_API_KEYxxxxxx</string>
 ```
-**Note**
-1. Giphy key is required if you want to enable GIF and Sticker Messages
-2. Agora Key is required if you want to enable Voice and Video Call Module
+![](https://i.imgur.com/NVYFZZh.gif)
 
-### CHLocalizable.strings content
+You also need to create a .string file with name as "CHLocalizable.strings" in your project directory. Copy all entries from this file and change them according to you.
+[CHLocalizable.strings](https://github.com/ChannelizeIO/Channelize-iOS/blob/master/CHLocalizable.strings)
+
+![](https://i.imgur.com/moT4qqh.gif)
+
+## App Permission
+Make sure you have the following permissions in your Info.plist file.
+- NSCameraUsageDescription is for camera permission. If you don't want image messages and your app is not using any camera functionality, then remove this key from info.plist file. Same goes for all other keys
+- NSLocationAlwaysUsageDescription -> For location for location messages
+- NSLocationWhenInUseUsageDescription -> For location for location messages
+- NSPhotoLibraryUsageDescription -> For photo Library permission for image messages.
+- NSMicrophoneUsageDescription -> For microphone permission to send audio messages.
+```xml
+<key>NSAppTransportSecurity</key>
+  <dict>
+  	<key>NSAllowsArbitraryLoads</key>
+  	<true/>
+  </dict>
+  <key>NSCameraUsageDescription</key>
+  <string>You can take photos to document your job.</string>
+  <key>NSLocationAlwaysUsageDescription</key>
+  <string>This app wants to access your location</string>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>This app wants to access your location</string>
+  <key>NSPhotoLibraryUsageDescription</key>
+  <string>You can select photos to attach to reports.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>This app wants to access your Microphone</string>
+```
 
 ## Configuring and Connecting
 
