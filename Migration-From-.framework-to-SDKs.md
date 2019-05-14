@@ -15,6 +15,10 @@ pod 'ChannelizeAPI'
 pod 'Chatto',  :git => 'https://github.com/BigStepTechnologies/Chatto', :branch => 'bigstep/v1.0'
 pod 'ChattoAdditions',  :git => 'https://github.com/BigStepTechnologies/Chatto', :branch => 'bigstep/v1.0'
 ```
+**_If You want to use Voice and Video Call Module_ then also Include**
+```swift
+pod 'ChannelizeVV'
+```
 
 ## Commands to use Channelize
 To import Channelize where you want, use following command
