@@ -427,9 +427,15 @@ CHService.main.getConversationWithId(chatId:"20456",completion:{(conversation,er
 ```
 
 ### Get A conversation With A user Id.
-Use it when you are creating a one-to-one chat with a new user.
+
+Get a conversation Object related to a user. Parameters needed are `recipientId` as id of the User. Important use when you are creating a one-to-one chat with a new user.
 
 ```swift
+///
+/// - parameter recipientId: User Id
+/// - parameter completion: The closure called when the API response comes. Closure will have CHConversation Object and a Optional Error
+///
+/// ## Usage:
 CHService.main.getConversationWithRecipientId(recipientId:"20456",completion:{(status,error) in
     guard error == nil else{
         print("Error in Getting Conversation")
