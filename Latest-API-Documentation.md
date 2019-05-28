@@ -405,7 +405,14 @@ CHService.main.updateConversationTitle(title:"New Title",chatId:"205578344",comp
 ```
 
 ### Mute or UnMute a Conversation
+To mute or unmute a conversation call `muteUnmuteConversation` function of `CHService` class. Parameters needed are `chatId` as id of the respective conversation, `isMuted` as Bool value. Completion handler will give you status as true or false and an option error
+
 ```swift
+///
+/// - parameter chatId: Conversation or Group Id
+/// - parameter isMuted: True or False. True => Mute Conversation False => Unmute Conversation
+/// - parameter completion: The closure called when the API response comes. Closure will have Bool reponse and a Optional Error
+/// ## Usage:
 CHService.main.muteUnmuteConversation(chatId:"2004589",userId:"55",completion:{(status,error) in
     if status{
         "Do your Stuff Here"
