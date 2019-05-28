@@ -451,6 +451,9 @@ CHService.main.updateGroupProfilePhoto(profileImageData:imageData,groupId:"20000
 ```
 
 ### Create a New Group Conversation
+
+To create a new Group Conversation call `CHService` class `createGroup` function. Parameters needed to create a group are `groupTitle`,`profileImageData` if want to create group with a profile photo, `memberIds` as a String Array containing members ids. Completion handler will provide a `CHConversation` object if group created successfully, else it will return error.
+
 ```swift
 ///
 /// - parameter groupTitle: New Group Title
