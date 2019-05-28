@@ -187,3 +187,100 @@ locationParams.updateValue("4 Pennsylvania Plaza, New York, NY 10001, USA",forKe
     // Do your Stuff here 
 })
 ```
+
+### Send GIFs and Stickers Messages
+```swift
+var params = [String:Any]()
+params.updateValue(UUID().uuidString,forKey:"id")
+params.updateValue(Channelize.currentUserId()!,forKey:"ownerId")
+params.updateValue(conversation.id,forKey:"chatId")
+     
+var gifStickParams = [String:Any]()
+gifStickParams.updateValue("https://media1.giphy.com/media/Zantw7qPmMaZZJBrzc/200.gif",forKey:"originalUrl")
+gifStickParams.updateValue("https://media1.giphy.com/media/Zantw7qPmMaZZJBrzc/200_s.gif",forKey:"stillUrl")
+gifStickParams.updateValue("https://media1.giphy.com/media/Zantw7qPmMaZZJBrzc/200_d.gif",forKey:"downsampledUrl")
+     
+CHService.main.sendGIFStickerMessage(messageParams: params, gifStickerParams: gifStickParams,messageType: .GIF conversation: conversation, completion: {(message,error) in
+    // Do your Stuff here     
+})
+```
+
+### Get Total Messages Count of a conversation
+```swift
+let messageCountQuery = QueryBuilder.createConversationMessageCountFilter()
+messageCountQuery.attachmentType = "image,video,text,location,gif,sticker,audio"
+messageCountQuery.contentType = 0 // Possible Values 0,1,2,3
+messageCountQuery.ownerId = 20456
+CHService.main.addGroupAdmin(chatId:"2004589",userId:"55",completion:{(status,error) in
+    if status{
+        "Do your Stuff Here"
+    } else {
+        "Operation Failed"
+    }
+})
+```
+
+### Get Messages of a Conversation
+```swift
+let getMessageQuery = QueryBuilder.instance.createConversationMessageFilter()
+getMessageQuery.limit = 30
+getMessageQuery.skip = 0
+getMessageQuery.attachmentType = "image,audio,video"
+getMessageQuery.contentType = 0
+getMessageQuery.sort = .DESC
+CHService.main.getMessages(queryFilter: getMessageQuery, chatId: self.chatId!, completion: {(messages,error) in
+    guard error == nil else {
+        print("Error in Getting Messages")
+        return
+    }
+    "Do your stuff with Messages"
+})
+```
+
+### Delete Messages
+```swift
+let messageIds = ["d37175a3-1926-45f9-a302-3b5b238850ff","d37175a3-1926-45f9-a302-3b5b23885012"]
+CHService.main.deleteMessages(messageIds: messageIds, completion: {(status,error) in
+    if status{
+        print("Messages Deleted")
+    } else{
+        print("Failed")
+    }
+})
+```
+
+### Forward A Message
+```swift
+let userIds = ["20465","20573","20984"]
+let groupIds = ["30465","30573","30984"]
+let messageIds = ["d37175a3-1926-45f9-a302-3b5b238850ff","d37175a3-7890-45f9-a302-3b5b23885192"]
+CHService.main.forwardMessages(userIds: userIds, groupIds: groupIds, messagesIds: messageIds, completion: {(status,error) in
+    if status{
+        print("Message Forwared")
+    } else{
+        print("Failed")
+    }
+})
+```
+
+### Get Total Unread Messages Count
+```swift
+CHService.main.getUnreadMessageCounts(completion: {(count,error) in
+    guard error == nil else{
+    print("Error")
+        return
+    }
+})
+```
+
+### Mark a Message Read
+```swift
+let id = "d37175a3-1926-45f9-a302-3b5b238850ff"
+CHService.main.markMessageAsRead(messageId:id,completion: {(status,error) in
+    if status{
+        print("Message Forwared")
+    } else{
+        print("Failed")
+    }
+})
+```
