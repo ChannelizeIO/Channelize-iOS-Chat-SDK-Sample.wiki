@@ -112,3 +112,78 @@ CHService.main.changeNotificationSetting(isNotificationOn: false, completion: {(
     // Do your stuff here
 })
 ```
+
+## APIs Related to Messages
+
+### Send a Text Message
+```swift
+let textBody = "Hello, How are you?"
+var params = [String:Any]()
+params.updateValue(UUID().uuidString,forKey:"id")
+params.updateValue(Channelize.currentUserId()!,forKey:"ownerId")
+if currentConversation != nil{
+    params.updateValue(currentConversation.id!,forKey:"chatId")
+} else{
+    params.updateValue(RECIPIENT_ID,forKey:"userId")
+}
+CHService.main.sendTextmessage(textMessage:textBody,messageParams:params,conversation:currentConversation,completion:{(message,error) in
+    // Do your Stuff here
+})
+```
+
+### Send File Messages
+```swift
+CHService.main.sendFileMessage(messageParams: params, fileParams: params, thumbnailData: nil, fileData: audioData, messageType: .AUDIO, conversation: self?.chat, completion: {(message,error)
+    // Do your Stuff here
+})
+```
+
+### Send A Quoted Message
+
+```swift
+// quotedMessage is the message which you want to quote
+let messageText = "Hello, this is a quoted message"    
+var params = [String:Any]()
+params.updateValue(UUID().uuidString,forKey:"id")
+params.updateValue(Channelize.currentUserId()!,forKey:"ownerId")
+params.updateValue(conversation.id,forKey:"chatId")
+     
+var quotedParams = [String:Any]()
+quotedParams.updateValue(quotedMessage.id,forKey:"id")
+quotedParams.updateValue(quotedMessage.attachmentType,forKey:"attachmentType")
+quotedParams.updateValue(quotedMessage.ownerId,forKey:"ownerId")
+let owner = ["displayName":quotedMessage.userDisplayName,"id":quotedMessage.ownerId]
+quotedParams.updateValue(owner,forKey:"owner")
+quotedParams.updateValue(quotedMessage.contentType,forKey:"contentType")
+switch quotedMessage.attachmentType{
+     case "text":
+        quotedParams.updateValue(quotedMessage.body!, forKey: "body")
+     case "image","video","audio":
+        let attachment = ["fileUrl":quotedMessage.file?.fileUrl]
+        quotedParams.updateValue(attachment, forKey: "attachment")
+     case "sticker","gif":
+        quotedParams.updateValue(quotedMessage.previewUrl!, forKey: "downsampledUrl")
+     case "location":
+        let data = ["latitude":quotedMessage.messageData?.latitude,"longitude":modelMessage.messageData?.longitude]
+        quotedParams.updateValue(data, forKey: "data")
+     }
+CHService.main.sendQuotedMessage(messageParams:params,messageText:messageText,quotedMessageId:quotedMessage.id,quotedMessageParams:quotedParams,conversation:conversation,completion:{(message,error) in
+     })
+```
+
+### Send A Location Message
+```swift
+var params = [String:Any]()
+params.updateValue(UUID().uuidString,forKey:"id")
+params.updateValue(Channelize.currentUserId()!,forKey:"ownerId")
+params.updateValue(conversation.id,forKey:"chatId")
+     
+var locationParams = [String:Any]()
+locationParams.updateValue(53.2734,forKey:"latitude")
+locationParams.updateValue(7.778,forKey:"longitude")
+locationParams.updateValue("Madison Square Garden",forKey:"title")
+locationParams.updateValue("4 Pennsylvania Plaza, New York, NY 10001, USA",forKey:"address")
+  CHService.main.sendLocationMessage(messageParams:params,locationParams:locationParams,conversation:conversation,completion: {(message,error) in
+    // Do your Stuff here 
+})
+```
