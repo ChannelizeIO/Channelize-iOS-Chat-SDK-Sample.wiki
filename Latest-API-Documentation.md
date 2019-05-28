@@ -452,6 +452,13 @@ CHService.main.updateGroupProfilePhoto(profileImageData:imageData,groupId:"20000
 
 ### Create a New Group Conversation
 ```swift
+///
+/// - parameter groupTitle: New Group Title
+/// - parameter profileImageData: Group Profile Image Data [Optional]
+/// - parameter memberIds: A string Array object containing User ids of Group
+/// - parameter completion: The closure called when the API response comes. Closure will have CHConversation Object and a Optional Error
+/// ## Usage:
+
 CHService.main.createGroup(groupTitle:"New Group 51",profileImageData:imageData,memberIds:["20456","20657"],completion:{(conversation,error) in
     guard error == nil else {
         print("Error in Creating New Group")
