@@ -67,3 +67,48 @@ CHService.main.unblockUser(userId:"20456",completion:{(status,error) in
     // Do your stuff here
 })
 ```
+
+### Get Total Users Count 
+```swift
+let userCountsFilter = QueryBuilder.createUserFriendsCountFilter()
+userCountsFilter.includeBlocked = true
+userCountsFilter.online = true
+userCountsFilter.searchQuery = "James"
+CHService.main.getUserCounts(queryFilter:userCountsFilter,completion:{(count,error) in
+    // Do your stuff here
+})
+```
+
+### Get Blocked Users Total Count
+```swift
+CHService.main.getBlockedUsersCount(queryFilter:friendsCountFilter,completion:{(count,error) in
+    // Do your stuff here
+})
+```
+
+### Get Online Users
+```swift
+let friendsQuery = QueryBuilder.instance.createUserFriendsListFilter()
+friendsQuery.online = true
+friendsQuery.limit = defaultLimit
+friendsQuery.skip = 0
+CHService.main.getOnlineUsers(queryFilter: friendsQuery, completion: {(users,error) in
+    // Do your stuff here
+})
+                    
+```
+
+### Change a User Visibility 
+```swift
+let visibility = false
+CHService.main.changeUserVisibility(isVisible: visibility, completion: {(user,error) in
+    // Do your stuff here
+})
+```
+
+### Change Notification Settings
+```swift
+CHService.main.changeNotificationSetting(isNotificationOn: false, completion: {(user,error) in
+    // Do your stuff here
+})
+```
