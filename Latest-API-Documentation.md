@@ -284,3 +284,179 @@ CHService.main.markMessageAsRead(messageId:id,completion: {(status,error) in
     }
 })
 ```
+
+## APIs Related to Conversation
+
+### Get Recent Chat Count
+```swift
+
+```
+
+### Get Conversations
+```swift
+let conversationQuery = QueryBuilder.instance.createConversationListFilter()
+conversationQuery.inclued = "membersList"
+conversationQuery.limit = defaultLimit
+conversationQuery.offset = offset
+CHService.main.getChats(queryFilter: conversationQuery, completion: {(conversations,error) in
+    // Do your Stuff Here
+})
+```
+
+### Add a Admin to the Group
+```swift
+CHService.main.addGroupAdmin(chatId:"2004589",userId:"55",completion:{(status,error) in
+    if status{
+        "Do your Stuff Here"
+    } else {
+        "Operation Failed"
+    }
+})
+```
+
+### Remove a Member from Group
+```swift
+CHService.main.removeGroupMember(chatId:"2004589",userId:"55",completion:{(status,error) in
+    if status{
+        "Do your Stuff Here"
+    } else {
+        "Operation Failed"
+    }
+})
+```
+
+### Leave A Group Conversation
+```swift
+CHService.main.leaveConversation(chatId:"2004589",completion:{(status,error) in
+    if status{
+        "Do your Stuff Here"
+    } else {
+        "Operation Failed"
+    }
+})
+```
+
+### Clear a Conversation
+```swift
+CHService.main.clearConversation(chatId:"2004589",completion:{(status,error) in
+    if status{
+        "Do your Stuff Here"
+    } else {
+        "Operation Failed"
+    }
+})
+```
+
+### Delete a Conversation
+```swift
+CHService.main.deleteConversation(chatId:"2004589",completion:{(status,error) in
+    if status{
+        "Do your Stuff Here"
+    } else {
+    "Operation Failed"
+    }
+})
+```
+
+### Add Members to the Group Conversation
+```swift
+let chatId = "2004859"
+ let usersIds = ["20456","20152"]
+ CHService.main.addMembersToConversation(chatId:chatId,userIds:usersIds,completion:{(status,error) in
+    if status{
+        "Do your Stuff Here"
+    } else {
+        "Operation Failed"
+    }
+})
+```
+
+### Mark all Message as Read Of a Conversation
+```swift
+CHService.main.markAllMessageAsRead(chatId:"2004589",completion:{(status,error) in
+    if status{
+        "Do your Stuff Here"
+    } else {
+        "Operation Failed"
+    }
+})
+```
+
+### Get Members of a Conversation
+```swift
+CHService.main.getConversationMembers(chatId:"2004589",completion:{(users,error) in
+    guard error == nil else {
+        print("Error occured")
+        return
+    }
+    "Do your Stuff with Users List"
+})
+```
+
+### Update Title of the Group
+```swift
+CHService.main.updateConversationTitle(title:"New Title",chatId:"205578344",completion:{(status,error) in
+    if status{
+        "Do your Stuff Here"
+    } else {
+        "Operation Failed"
+    }
+})
+```
+
+### Mute or UnMute a Conversation
+```swift
+CHService.main.muteUnmuteConversation(chatId:"2004589",userId:"55",completion:{(status,error) in
+    if status{
+        "Do your Stuff Here"
+    } else {
+        "Operation Failed"
+    }
+})
+```
+
+### Get Conversation Object with a Conversation Id
+```swift
+CHService.main.getConversationWithId(chatId:"20456",completion:{(conversation,error) in
+    guard error == nil else{
+        print("Error in Getting Conversation")
+        return
+    }
+    "Do your Stuff Here with Conversation object"
+})
+```
+
+### Get A conversation With A user Id.
+Use it when you are creating a one-to-one chat with a new user.
+
+```swift
+CHService.main.getConversationWithRecipientId(recipientId:"20456",completion:{(status,error) in
+    guard error == nil else{
+        print("Error in Getting Conversation")
+        return
+    }
+    "Do your Stuff Here with Conversation object"
+})
+```
+
+### Update a Group Profile Photo
+```swift
+CHService.main.updateGroupProfilePhoto(profileImageData:imageData,groupId:"20000545938",completion:{(status,error) in
+    if status{
+        "Do your Stuff Here"
+    } else {
+        "Operation Failed"
+    }
+})
+```
+
+### Create a New Group Conversation
+```swift
+CHService.main.createGroup(groupTitle:"New Group 51",profileImageData:imageData,memberIds:["20456","20657"],completion:{(conversation,error) in
+    guard error == nil else {
+        print("Error in Creating New Group")
+        return
+    }
+    "Do you stuff with conversation Object"
+})
+```
