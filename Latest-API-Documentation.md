@@ -440,7 +440,15 @@ CHService.main.getConversationWithRecipientId(recipientId:"20456",completion:{(s
 ```
 
 ### Update a Group Profile Photo
+
+To update a group Profile Photo call `updateGroupProfilePhoto` function of `CHService` class. Parameters needed are `profileImageData` and `groupId` as Group Conversation id.
+
 ```swift
+///
+/// - parameter profileImageData: Conversation or Group Id
+/// - parameter groupId: Group Id
+/// - parameter completion: The closure called when the API response comes. Closure will have Bool reponse and a Optional Error
+/// ## Usage:
 CHService.main.updateGroupProfilePhoto(profileImageData:imageData,groupId:"20000545938",completion:{(status,error) in
     if status{
         "Do your Stuff Here"
