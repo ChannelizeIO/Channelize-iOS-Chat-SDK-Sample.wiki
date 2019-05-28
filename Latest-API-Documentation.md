@@ -416,7 +416,12 @@ CHService.main.muteUnmuteConversation(chatId:"2004589",userId:"55",completion:{(
 ```
 
 ### Get Conversation Object with a Conversation Id
+Get a conversation Object with a conversation Id. Parameters needed are `chatId` as id of the Conversation
 ```swift
+///
+/// - parameter chatId: Conversation or Group Id
+/// - parameter completion: The closure called when the API response comes. Closure will have CHConversation Object and a Optional Error
+/// ## Usage:
 CHService.main.getConversationWithId(chatId:"20456",completion:{(conversation,error) in
     guard error == nil else{
         print("Error in Getting Conversation")
