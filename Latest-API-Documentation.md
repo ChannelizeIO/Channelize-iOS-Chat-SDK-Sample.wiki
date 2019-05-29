@@ -190,8 +190,20 @@ CHService.main.sendTextmessage(textMessage:textBody,messageParams:params,convers
 ```
 
 ### Send File Messages
+
+To send a location message, call `sendFileMessage` of `CHService` class. Parameters required are
+
+| Name | Type | Required | Description|
+| --- | --- | --- | --- |
+| messageParams | [String:Any] | Yes | Message parameters `id` as unique id of message,`ownerId` as owner id, `chatId` as chat id if exist else recipient id |
+| thumbnailData | Data | Optional | Send thumbnail data as an image data with size 180*180 for photo and video messages. Nil for audio Messages |
+| fileData | Data | Yes | Data to be uploaded like image data, video data or audio data |
+| messageType | CHMessageType | Yes | Type of Message. .IMAGE for photo messages, .VIDEO for video messages, .AUDIO for audio messages |
+| conversation | CHConversation | Optional | Conversation object in which you are sending message |
+| completion | (CHMessage?,Error?) | Yes | Completion handler with a optional `CHMessage` object and option `Error` object |
+
 ```swift
-CHService.main.sendFileMessage(messageParams: params, fileParams: params, thumbnailData: nil, fileData: audioData, messageType: .AUDIO, conversation: self?.chat, completion: {(message,error)
+CHService.main.sendFileMessage(messageParams: params, thumbnailData: nil, fileData: audioData, messageType: .AUDIO, conversation: self?.chat, completion: {(message,error)
     // Do your Stuff here
 })
 ```
