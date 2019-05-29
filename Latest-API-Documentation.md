@@ -319,13 +319,14 @@ CHService.main.getMessages(queryFilter: getMessageQuery, chatId: self.chatId!, c
 ```
 
 ### Delete Messages
-To delete messages, call `deleteMessages` function of `CHService` class. Parameters needed are `messageIds` as string array of message ids
+To delete messages, call `deleteMessages` function of `CHService` class. Parameters needed are:
+
+| Name | Type | Required | Description|
+| --- | --- | --- | --- |
+| messageIds | [String] | Yes | Array of message ids to be deleted |
+| completion | (Bool,Error?) | Yes | Completion handler with `Bool` value as API status and optional `Error` object |
 
 ```swift
-///
-/// - parameter messageIds: Array of Message Ids
-/// - parameter completion: Completion Handler with Status as Bool and optional Error
-///
 /// ## Usage:
 let messageIds = ["d37175a3-1926-45f9-a302-3b5b238850ff","d37175a3-1926-45f9-a302-3b5b23885012"]
 CHService.main.deleteMessages(messageIds: messageIds, completion: {(status,error) in
@@ -343,15 +344,14 @@ To forward call `forwardMessages` function of `CHService` class.
 
 You can Forward Multiple Message to multiple users and Groups. Pass `userIds` as an array of String containing userIds, `groupsIds` as an array of String containing groups ids and `messageIds` as an array of String containing message ids to be forwarded
 
+| Name | Type | Required | Description|
+| --- | --- | --- | --- |
+| userIds | [String] | Yes | Array of user ids whom message to be forwarded |
+| groupIds | [String] | Yes | Array of groups conversation ids in which message to be forwarded |
+| messagesIds | [String] | Yes | Array of message ids to be forwarded |
+| completion | (Bool,Error?) | Yes | Completion handler with `Bool` value as API status and optional `Error` object |
+
 ```swift
-///
-/// You can Forward Multiple Message to multiple users and Groups. Pass `userIds` as an array of String containing userIds, `groupsIds` as an array of String containing groups ids and `messageIds` as an array of String containing message ids to be forwarded
-///
-/// - parameter userIds: array of String containing userIds
-/// - parameter groupIds: array of String containing groups ids
-/// - parameter messagesIds: array of String containing message ids
-/// - parameter completion: Completion handler with a Bool value for API call status and Optional Error
-///
 /// ## Usage
 let userIds = ["20465","20573","20984"]
 let groupIds = ["30465","30573","30984"]
@@ -366,7 +366,9 @@ CHService.main.forwardMessages(userIds: userIds, groupIds: groupIds, messagesIds
 ```
 
 ### Get Total Unread Messages Count
+
 To get total unread message count, call `getUnreadMessageCounts` function of `CHService` class. Completion handler will provide count of unread message and optional error.
+
 ```swift
 CHService.main.getUnreadMessageCounts(completion: {(count,error) in
     guard error == nil else{
@@ -379,11 +381,12 @@ CHService.main.getUnreadMessageCounts(completion: {(count,error) in
 ### Mark a Message Read
 To mark a message as read, call `markMessageAsRead` function of `CHService` class. Parameters needed are `messageId` as id of the respective message. Completion handler will provide a `Bool` value as status of API call and an optional error. 
 
+| Name | Type | Required | Description|
+| --- | --- | --- | --- |
+| messageId | [String] | Yes | Array of message ids to be mark as read |
+| completion | (Bool,Error?) | Yes | Completion handler with a Bool value for API call status and Optional Error |
+
 ```swift
-///
-/// - parameter messageId: Id of the message to be mark as Read
-/// - parameter completion: Completion handler with a Bool value for API call status and Optional Error
-///
 /// ## Usage
 let id = "d37175a3-1926-45f9-a302-3b5b238850ff"
 CHService.main.markMessageAsRead(messageId:id,completion: {(status,error) in
