@@ -372,14 +372,17 @@ CHService.main.getChats(queryFilter: conversationQuery, completion: {(conversati
 ```
 
 ### Add a Admin to the Group
-To leave a group conversation call `addGroupAdmin` method of `CHService` class. Parameters needed are `chatId` as id of respective group conversation and `userId` as id of the user you want to make admin. Completion handler will provide you a bool value and an optional error.
-///
-/// - parameter chatId: Conversation or Group Id
-/// - parameter userId: Id of the user whome you want to make Admin
-/// - parameter completion: The closure called when the API response comes. Closure will have Bool reponse and a Optional Error
-/// ## Usage:
+To leave a group conversation call `addGroupAdmin` method of `CHService` class.  _**This call should be made only from an admin of the group.**_ Parameters needed are:
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| chatId | String | Yes | Respective Group conversation Id |
+| userId | String | Yes | User id of the user |
+| completion | (Bool,Error?) | Yes | Completion Handler with Bool value and an optional error object |
+
 
 ```swift
+/// ## Usage:
 CHService.main.addGroupAdmin(chatId:"2004589",userId:"55",completion:{(status,error) in
     if status{
         "Do your Stuff Here"
@@ -390,14 +393,15 @@ CHService.main.addGroupAdmin(chatId:"2004589",userId:"55",completion:{(status,er
 ```
 
 ### Remove a Member from Group
-To remove members from a group conversation call `removeGroupMember` method of `CHService` class. Parameters needed are `chatId` as id of respective group conversation and `userId` as id of the user you want to remove. Completion handler will provide you a bool value and an optional error. This call should be made only from an admin of the group.
+To remove members from a group conversation call `removeGroupMember` method of `CHService` class. _**This call should be made only from an admin of the group.**_ Parameters needed are:
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| chatId | String | Yes | Respective Group conversation Id |
+| userId | String | Yes | User id of the user |
+| completion | (Bool,Error?) | Yes | Completion Handler with Bool value and an optional error object |
+
 ```swift
-///
-/// - parameter chatId: Conversation or Group Id
-/// - parameter userId: Id of the user whome you want to remove from Group Conversation
-/// - parameter completion: The closure called when the API response comes. Closure will have Bool reponse and a Optional Error
-/// ## Notes:
-/// Must be called from Admin of the Group
 /// ## Usage:
 CHService.main.removeGroupMember(chatId:"2004589",userId:"55",completion:{(status,error) in
     if status{
@@ -409,12 +413,14 @@ CHService.main.removeGroupMember(chatId:"2004589",userId:"55",completion:{(statu
 ```
 
 ### Leave A Group Conversation
-To leave a group conversation call `leaveConversation` method of `CHService` class. Parameters needed are `chatId` as id of respective group conversation.Completion handler will provide you a bool value and an optional error.
+To leave a group conversation call `leaveConversation` method of `CHService` class. Parameters needed are:
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| chatId | String | Yes | Respective Group conversation Id |
+| completion | (Bool,Error?) | Yes | Completion Handler with Bool value and an optional error object |
 
 ```swift
-///
-/// - parameter chatId: Conversation or Group Id
-/// - parameter completion: The closure called when the API response comes. Closure will have Bool reponse and a Optional Error
 /// ## Usage:
 CHService.main.leaveConversation(chatId:"2004589",completion:{(status,error) in
     if status{
@@ -426,15 +432,15 @@ CHService.main.leaveConversation(chatId:"2004589",completion:{(status,error) in
 ```
 
 ### Clear a Conversation
-To clear a conversation call `clearConversation` method of `CHService` class. Parameters needed are `chatId` as id of respective conversation.Completion handler will provide you a bool value and an optional error.
+
+To clear a conversation call `clearConversation` method of `CHService` class. _**It will only clear all Messages. It will not delete the Conversation.**_ Parameters needed are
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| chatId | String | Yes | Respective Group conversation Id |
+| completion | (Bool,Error?) | Yes | Completion Handler with Bool value and an optional error object |
 
 ```swift
-///
-/// - parameter chatId: Conversation or Group Id
-/// - parameter completion: The closure called when the API response comes. Closure will have Bool reponse and a Optional Error
-/// ## Notes:
-/// It will only clear all Messages. It will not delete the Conversation
-
 /// ## Usage:
 CHService.main.clearConversation(chatId:"2004589",completion:{(status,error) in
     if status{
@@ -446,12 +452,14 @@ CHService.main.clearConversation(chatId:"2004589",completion:{(status,error) in
 ```
 
 ### Delete a Conversation
-To delete a conversation call `deleteConversation` method of `CHService` class. Parameters needed are `chatId` as id of respective conversation.Completion handler will provide you a bool value and an optional error.
+To delete a conversation call `deleteConversation` method of `CHService` class. Parameters needed are:
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| chatId | String | Yes | Respective Group conversation Id |
+| completion | (Bool,Error?) | Yes | Completion Handler with Bool value and an optional error object |
 
 ```swift
-///
-/// - parameter chatId: Conversation or Group Id
-/// - parameter completion: The closure called when the API response comes. Closure will have Bool reponse and a Optional Error
 /// ## Notes:
 /// It will Delete all Messages and conversation
 /// ## Usage:
@@ -465,18 +473,19 @@ CHService.main.deleteConversation(chatId:"2004589",completion:{(status,error) in
 ```
 
 ### Add Members to the Group Conversation
-To add members to a coversation, call `addMembersToConversation` function of `CHService` class. This method should be called from an admin of the group. Parameters needed are `chatId` as id of respective conversation, `userIds` as an string array containing members ids. Completion handler will give you a `Bool` value and an optional error.
+To add members to a coversation, call `addMembersToConversation` function of `CHService` class. _**This method should be called from an admin of the group.**_ Parameters needed are:
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| chatId | String | Yes | Respective Group conversation Id |
+| userIds | [String] | Yes | Array containing user ids |
+| completion | (Bool,Error?) | Yes | Completion Handler with Bool value and an optional error object |
+
 ```swift
-///
-/// - parameter chatId: Conversation or Group Id
-/// - parameter userIds: A string Array object containin member Ids
-/// - parameter completion: The closure called when the API response comes. Closure will have Bool reponse and a Optional Error
-/// ## Notes:
-/// Must be called from Admin of the Group
 /// ## Usage:
 let chatId = "2004859"
- let usersIds = ["20456","20152"]
- CHService.main.addMembersToConversation(chatId:chatId,userIds:usersIds,completion:{(status,error) in
+let usersIds = ["20456","20152"]
+CHService.main.addMembersToConversation(chatId:chatId,userIds:usersIds,completion:{(status,error) in
     if status{
         "Do your Stuff Here"
     } else {
@@ -486,12 +495,14 @@ let chatId = "2004859"
 ```
 
 ### Mark all Message as Read Of a Conversation
-To mark all messages read of a conversation, call `markAllMessageAsRead` function of `CHService` class. Parameters needed are `chatId` as id of respective conversation. Completion handler will provide a Bool value and an optional error.
+To mark all messages read of a conversation, call `markAllMessageAsRead` function of `CHService` class. Parameters needed are: 
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| chatId | String | Yes | Respective Group conversation Id |
+| completion | (Bool,Error?) | Yes | Completion Handler with Bool value and an optional error object |
 
 ```swift
-///
-/// - parameter chatId: Conversation or Group Id
-/// - parameter completion: The closure called when the API response comes. Closure will have Bool reponse and a Optional Error
 /// ## Usage:
 CHService.main.markAllMessageAsRead(chatId:"2004589",completion:{(status,error) in
     if status{
@@ -503,12 +514,14 @@ CHService.main.markAllMessageAsRead(chatId:"2004589",completion:{(status,error) 
 ```
 
 ### Get Members of a Conversation
-To get members of a conversation, call `getConversationMembers` function of `CHService` class. Parameters needed are `chatId` as id of respective conversation. Completion handler will provide you an array object of `CHUser` and optional error.
+To get members of a conversation, call `getConversationMembers` function of `CHService` class. Parameters needed are:
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| chatId | String | Yes | Respective Group conversation Id |
+| completion | ([CHUsers]?,Error?) | Yes | Completion Handler with array of `CHUser` object and an optional error object |
 
 ```swift
-///
-/// - parameter chatId: Conversation or Group Id
-/// - parameter completion: The closure called when the API response comes. Closure will have an array of `CHUser` object and optional Error
 /// ## Usage:
 CHService.main.getConversationMembers(chatId:"2004589",completion:{(users,error) in
     guard error == nil else {
@@ -521,13 +534,15 @@ CHService.main.getConversationMembers(chatId:"2004589",completion:{(users,error)
 
 ### Update Title of the Group
 
-To update title of a group call `updateConversationTitle` function of `CHService` class. Parameters needed are `title` as New title of the group, `chatId` as the conversation id of respective group. Completion handler will return a Bool value and an optional error
+To update title of a group call `updateConversationTitle` function of `CHService` class. Parameters needed are:
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| title | String | Yes | New title of the group |
+| chatId | String | Yes | Respective Group conversation Id |
+| completion | (Bool?,Error?) | Yes | Completion Handler with Bool value and an optional error object |
 
 ```swift
-///
-/// - parameter title: New Title Of the Group
-/// - parameter chatId: Id of the Group
-/// - parameter completion: The closure called when the API response comes. Closure will have Bool response and a Optional Error
 /// ## Usage:
 CHService.main.updateConversationTitle(title:"New Title",chatId:"205578344",completion:{(status,error) in
     if status{
@@ -539,15 +554,17 @@ CHService.main.updateConversationTitle(title:"New Title",chatId:"205578344",comp
 ```
 
 ### Mute or UnMute a Conversation
-To mute or unmute a conversation call `muteUnmuteConversation` function of `CHService` class. Parameters needed are `chatId` as id of the respective conversation, `isMuted` as Bool value. Completion handler will give you status as true or false and an option error
+To mute or unmute a conversation call `muteUnmuteConversation` function of `CHService` class. Parameters needed are:
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| chatId | String | Yes | Respective Conversation Id |
+| isMuted | Bool | Yes | True to mute conversation, false to unmute a conversation |
+| completion | (Bool?,Error?) | Yes | Completion Handler with Bool value and an optional error object |
 
 ```swift
-///
-/// - parameter chatId: Conversation or Group Id
-/// - parameter isMuted: True or False. True => Mute Conversation False => Unmute Conversation
-/// - parameter completion: The closure called when the API response comes. Closure will have Bool reponse and a Optional Error
 /// ## Usage:
-CHService.main.muteUnmuteConversation(chatId:"2004589",userId:"55",completion:{(status,error) in
+CHService.main.muteUnmuteConversation(chatId:"2004589",isMuted:true,completion:{(status,error) in
     if status{
         "Do your Stuff Here"
     } else {
@@ -557,11 +574,14 @@ CHService.main.muteUnmuteConversation(chatId:"2004589",userId:"55",completion:{(
 ```
 
 ### Get Conversation Object with a Conversation Id
-Get a conversation Object with a conversation Id. Parameters needed are `chatId` as id of the Conversation
+Get a conversation Object with a conversation Id. Parameters needed are:
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| chatId | String | Yes | Respective Conversation Id |
+| completion | (CHConversation?,Error?) | Yes | Completion Handler with optional CHConversation object and an optional error object |
+
 ```swift
-///
-/// - parameter chatId: Conversation or Group Id
-/// - parameter completion: The closure called when the API response comes. Closure will have CHConversation Object and a Optional Error
 /// ## Usage:
 CHService.main.getConversationWithId(chatId:"20456",completion:{(conversation,error) in
     guard error == nil else{
@@ -574,15 +594,15 @@ CHService.main.getConversationWithId(chatId:"20456",completion:{(conversation,er
 
 ### Get A conversation With A user Id.
 
-Get a conversation Object related to a user. Parameters needed are `recipientId` as id of the User. Important use when you are creating a one-to-one chat with a new user.
+Get a conversation Object related to a user. Important use when you are creating a one-to-one chat with a new user. Parameters needed are : 
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| recipientId | String | Yes | Respective User Id |
+| completion | (CHConversation?,Error?) | Yes | Completion Handler with optional CHConversation object and an optional error object |
 
 ```swift
-///
-/// - parameter recipientId: User Id
-/// - parameter completion: The closure called when the API response comes. Closure will have CHConversation Object and a Optional Error
-///
 /// ## Usage:
-CHService.main.getConversationWithRecipientId(recipientId:"20456",completion:{(status,error) in
+CHService.main.getConversationWithRecipientId(recipientId:"20456",completion:{(conversation,error) in
     guard error == nil else{
         print("Error in Getting Conversation")
         return
@@ -591,35 +611,17 @@ CHService.main.getConversationWithRecipientId(recipientId:"20456",completion:{(s
 })
 ```
 
-### Update a Group Profile Photo
-
-To update a group Profile Photo call `updateGroupProfilePhoto` function of `CHService` class. Parameters needed are `profileImageData` and `groupId` as Group Conversation id.
-
-```swift
-///
-/// - parameter profileImageData: Conversation or Group Id
-/// - parameter groupId: Group Id
-/// - parameter completion: The closure called when the API response comes. Closure will have Bool reponse and a Optional Error
-/// ## Usage:
-CHService.main.updateGroupProfilePhoto(profileImageData:imageData,groupId:"20000545938",completion:{(status,error) in
-    if status{
-        "Do your Stuff Here"
-    } else {
-        "Operation Failed"
-    }
-})
-```
-
 ### Create a New Group Conversation
 
 To create a new Group Conversation call `CHService` class `createGroup` function. Parameters needed to create a group are `groupTitle`,`profileImageData` if want to create group with a profile photo, `memberIds` as a String Array containing members ids. Completion handler will provide a `CHConversation` object if group created successfully, else it will return error.
 
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| groupTitle | String | Yes | Title of the new group |
+| profileImageData | Data | Optional | Group Profile Image Data | 
+| memberIds | [String] | Yes | Array containing members ids |
+| completion | (CHConversation?,Error?) | Yes | Completion Handler with optional group conversation object and an optional error object |
 ```swift
-///
-/// - parameter groupTitle: New Group Title
-/// - parameter profileImageData: Group Profile Image Data [Optional]
-/// - parameter memberIds: A string Array object containing User ids of Group
-/// - parameter completion: The closure called when the API response comes. Closure will have CHConversation Object and a Optional Error
 /// ## Usage:
 
 CHService.main.createGroup(groupTitle:"New Group 51",profileImageData:imageData,memberIds:["20456","20657"],completion:{(conversation,error) in
@@ -628,5 +630,26 @@ CHService.main.createGroup(groupTitle:"New Group 51",profileImageData:imageData,
         return
     }
     "Do you stuff with conversation Object"
+})
+```
+
+### Update a Group Profile Photo
+
+To update a group Profile Photo call `updateGroupProfilePhoto` function of `CHService` class. Parameters needed are `profileImageData` and `groupId` as Group Conversation id.
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| profileImageData | Data | Optional | Group Profile Image Data | 
+| groupId | String | Yes | Conversation of respective group |
+| completion | (Bool,Error?) | Yes | Completion Handler with Bool value and an optional error object |
+
+```swift
+/// ## Usage:
+CHService.main.updateGroupProfilePhoto(profileImageData:imageData,groupId:"20000545938",completion:{(status,error) in
+    if status{
+        "Do your Stuff Here"
+    } else {
+        "Operation Failed"
+    }
 })
 ```
