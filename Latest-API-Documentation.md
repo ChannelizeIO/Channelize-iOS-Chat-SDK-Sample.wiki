@@ -21,7 +21,12 @@ CHService.main.getUsersList(queryFilter: getUserSearchQuery, completion: {(users
 ```
 
 ### Get a User with User Id
-To get a user object with a particular id, call `getUser` function of `CHService` class. Parameters needed are `userId` as id of the respective user. Completion handler will return a `CHUser` object and an optional `Error` object
+To get a user object with a particular id, call `getUser` function of `CHService` class. Parameters needed are:
+
+| Name | Type | Required | Description | 
+| --- | --- | --- | --- |
+| userId | String | Yes | Id of the respective user |
+| completion | (CHUser?,Error?) | Yes | Completion handler with a optional `CHUser` object and an optional `Error` object |
 
 ```swift
 CHService.main.getUser(userId:"20456",completion:{(user,error) in
@@ -30,7 +35,12 @@ CHService.main.getUser(userId:"20456",completion:{(user,error) in
 ```
 
 ### Block a user
-To block a user with a particular id, call `blockUser` function of `CHService` class. Parameters needed are `userId` as id of the respective user. Completion handler will return a `Bool` value and an optional `Error` object.
+To block a user with a particular id, call `blockUser` function of `CHService` class. Parameters needed are:
+
+| Name | Type | Required | Description | 
+| --- | --- | --- | --- |
+| userId | String | Yes | Id of the respective user |
+| completion | (Bool,Error?) | Yes | Completion handler with a Bool value as API status and an optional `Error` object |
 
 ```swift
 CHService.main.blockUser(userId:"20456",completion:{(status,error) in
