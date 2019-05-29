@@ -1,6 +1,12 @@
 ## APIs Related to Users
 
 ### Get Users List
+To get users list call `getUsersList` function of `CHService` class. You need to pass `GetUserFilters` object of `QueryBuilder` class. Assign variable to `GetUserFilters` object according to your requirement. Not assigning any variable will return default result. Variables are:
+1. **isOnline** -> True to include only online user in result, false to Exclude online users. Default will include both in result
+2. **limit** -> Variable to set limit of number of results in one API Call
+3. **skip** -> Variable to set offset of Next API call like 0,30,60
+4. **searchQuery** -> String value to filter search. Use it when you are searching for users
+
 ```swift
 let getUserSearchQuery = QueryBuilder.instance.createUserListFilter()
 getUserSearchQuery.searchQuery = query
@@ -12,6 +18,8 @@ CHService.main.getUsersList(queryFilter: getUserSearchQuery, completion: {(users
 ```
 
 ### Get a User with User Id
+To get a user object with a particular id, call `getUser` function of `CHService` class. Parameters needed are `userId` as id of the respective user. Completion handler will return a `CHUser` object and an optional `Error` object
+
 ```swift
 CHService.main.getUser(userId:"20456",completion:{(user,error) in
     // Do your Stuff here
@@ -19,6 +27,8 @@ CHService.main.getUser(userId:"20456",completion:{(user,error) in
 ```
 
 ### Block a user
+To block a user with a particular id, call `blockUser` function of `CHService` class. Parameters needed are `userId` as id of the respective user. Completion handler will return a `Bool` value and an optional `Error` object.
+
 ```swift
 CHService.main.blockUser(userId:"20456",completion:{(status,error) in
     // Do your Stuff here
@@ -26,6 +36,10 @@ CHService.main.blockUser(userId:"20456",completion:{(status,error) in
 ```
 
 ### Get Blocked Users List
+To get blocked users list, call `getBlockedUsers` function of `CHService` class. Parameter required is `GetBlockedUserFilters` of `QueryBuilder` class. Assign variable to `GetBlockedUserFilters` object according to your requirement. Not assigning any variable will return default result. Variables are:
+1. **limit** -> Variable to set limit of number of results in one API Call
+2. **skip** -> Variable to set offset of next api Call like 0,30,60
+
 ```swift
 let blockedUsersQuery = QueryBuilder.instance.createBlockedUsersListFilter()
 blockedUsersQuery.limit = 30
@@ -62,6 +76,8 @@ CHService.main.getFriendsCount(queryFilter:friendsCountQueryFilter,completion:{(
 ```
 
 ### UnBlock a User
+To unblock a user, call `unblockUser` function of `CHService` class. Parameter needed is `userId` id of the respective user. Completion Handler will return `Bool` value and optional `Error` object
+
 ```swift
 CHService.main.unblockUser(userId:"20456",completion:{(status,error) in
     // Do your stuff here
@@ -99,6 +115,8 @@ CHService.main.getOnlineUsers(queryFilter: friendsQuery, completion: {(users,err
 ```
 
 ### Change a User Visibility 
+To change a user visibility, call `changeUserVisibility` function of `CHService` class. Parameter needed is `isVisible` as `Bool` value. Completion handler will provide `CHUser` object and optional `Error` object.
+
 ```swift
 let visibility = false
 CHService.main.changeUserVisibility(isVisible: visibility, completion: {(user,error) in
@@ -107,6 +125,8 @@ CHService.main.changeUserVisibility(isVisible: visibility, completion: {(user,er
 ```
 
 ### Change Notification Settings
+To turn on and off notifications, call `changeNotificationSetting` function of `CHService` class. Parameter needed is `isNotificationOn` as `Bool` value.Completion handler will provide `CHUser` object if api call is successful and optional `Error` object.
+
 ```swift
 CHService.main.changeNotificationSetting(isNotificationOn: false, completion: {(user,error) in
     // Do your stuff here
