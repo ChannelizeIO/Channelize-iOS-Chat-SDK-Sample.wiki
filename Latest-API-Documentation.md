@@ -166,40 +166,16 @@ CHService.main.sendFileMessage(messageParams: params, fileParams: params, thumbn
 })
 ```
 
-### Send A Quoted Message
-
-```swift
-// quotedMessage is the message which you want to quote
-let messageText = "Hello, this is a quoted message"    
-var params = [String:Any]()
-params.updateValue(UUID().uuidString,forKey:"id")
-params.updateValue(Channelize.currentUserId()!,forKey:"ownerId")
-params.updateValue(conversation.id,forKey:"chatId")
-     
-var quotedParams = [String:Any]()
-quotedParams.updateValue(quotedMessage.id,forKey:"id")
-quotedParams.updateValue(quotedMessage.attachmentType,forKey:"attachmentType")
-quotedParams.updateValue(quotedMessage.ownerId,forKey:"ownerId")
-let owner = ["displayName":quotedMessage.userDisplayName,"id":quotedMessage.ownerId]
-quotedParams.updateValue(owner,forKey:"owner")
-quotedParams.updateValue(quotedMessage.contentType,forKey:"contentType")
-switch quotedMessage.attachmentType{
-     case "text":
-        quotedParams.updateValue(quotedMessage.body!, forKey: "body")
-     case "image","video","audio":
-        let attachment = ["fileUrl":quotedMessage.file?.fileUrl]
-        quotedParams.updateValue(attachment, forKey: "attachment")
-     case "sticker","gif":
-        quotedParams.updateValue(quotedMessage.previewUrl!, forKey: "downsampledUrl")
-     case "location":
-        let data = ["latitude":quotedMessage.messageData?.latitude,"longitude":modelMessage.messageData?.longitude]
-        quotedParams.updateValue(data, forKey: "data")
-     }
-CHService.main.sendQuotedMessage(messageParams:params,messageText:messageText,quotedMessageId:quotedMessage.id,quotedMessageParams:quotedParams,conversation:conversation,completion:{(message,error) in
-     })
-```
-
 ### Send A Location Message
+To send a location message, call `sendLocationMessage` of `CHService` class. Parameters required are
+
+| Name | Type | Required | Description|
+| --- | --- | --- | --- |
+| messageParams | [String:Any] | Yes | Message parameters `id` as unique id of message,`ownerId` as owner id, `chatId` as chat id if exist else recipient id |
+| locationParams | [String:Any] | Yes | Location parameters containing `latitude`,`longitude`,`title`,`address`|
+| conversation | `CHConversation` | Optional | Conversation object in which you are sending message |
+| completion | (CHMessage?,Error?) | Yes | Completion Handler with optional message and Optional Error |
+
 ```swift
 var params = [String:Any]()
 params.updateValue(UUID().uuidString,forKey:"id")
@@ -217,6 +193,15 @@ locationParams.updateValue("4 Pennsylvania Plaza, New York, NY 10001, USA",forKe
 ```
 
 ### Send GIFs and Stickers Messages
+To send a GIFs and Sticker messages, call `sendGIFStickerMessage` of `CHService` class. Parameters required are
+
+| Name | Type | Required | Description|
+| --- | --- | --- | --- |
+| messageParams | [String:Any] | Yes | Message parameters `id` as unique id of message,`ownerId` as owner id, `chatId` as chat id if exist else recipient id |
+| gifStickerParams | [String:Any] | Yes | GIF parameters containing `originalUrl`,`stillUrl`,`downsampledUrl` provided by GIPHY sdk|
+| conversation | `CHConversation` | Optional | Conversation object in which you are sending message |
+| completion | (CHMessage?,Error?) | Yes | Completion Handler with optional message and Optional Error |
+
 ```swift
 var params = [String:Any]()
 params.updateValue(UUID().uuidString,forKey:"id")
@@ -232,6 +217,32 @@ CHService.main.sendGIFStickerMessage(messageParams: params, gifStickerParams: gi
     // Do your Stuff here     
 })
 ```
+
+### Send A Quoted Message
+To send a quoted messages, call `sendQuotedMessage` of `CHService` class. Parameters required are
+
+| Name | Type | Required | Description|
+| --- | --- | --- | --- |
+| messageParams | [String:Any] | Yes | Message parameters `id` as unique id of message,`ownerId` as owner id, `chatId` as chat id if exist else recipient id |
+| messageText | String | Yes | Text string for quoted message |
+| quotedMessage | CHMessage | Yes | Message object which you want to quote |
+| conversation | `CHConversation` | Optional | Conversation object in which you are sending message |
+| completion | (CHMessage?,Error?) | Yes | Completion Handler with optional message and Optional Error |
+```swift
+// quotedMessage is the message which you want to quote
+
+let messageText = "Hello, this is a quoted message"    
+var params = [String:Any]()
+params.updateValue(UUID().uuidString,forKey:"id")
+params.updateValue(Channelize.currentUserId()!,forKey:"ownerId")
+params.updateValue(conversation.id,forKey:"chatId")
+
+let qMessage = self.conversation.messageWithId("d37175a3-1926-45f9-a302-3b5b238850ff")
+
+CHService.main.sendQuotedMessage(messageParams:params,messageText:messageText,quotedMessage:qMessage,conversation:conversation,completion:{(message,error) in
+     })
+```
+
 
 ### Get Total Messages Count of a conversation
 ```swift
