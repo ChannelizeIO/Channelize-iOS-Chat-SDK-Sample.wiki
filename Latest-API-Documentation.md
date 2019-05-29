@@ -112,7 +112,12 @@ CHService.main.getFriendsCount(queryFilter:friendsCountQueryFilter,completion:{(
 ```
 
 ### UnBlock a User
-To unblock a user, call `unblockUser` function of `CHService` class. Parameter needed is `userId` id of the respective user. Completion Handler will return `Bool` value and optional `Error` object
+To unblock a user, call `unblockUser` function of `CHService` class. Parameter needed are
+
+| Name | Type | Required | Description | 
+| --- | --- | --- | --- |
+| userId | String | Yes | Id of the respective user |
+| completion | (Bool,Error?) | Yes | Completion handler with Bool value as API status and an optional `Error` object |
 
 ```swift
 CHService.main.unblockUser(userId:"20456",completion:{(status,error) in
@@ -120,21 +125,14 @@ CHService.main.unblockUser(userId:"20456",completion:{(status,error) in
 })
 ```
 
-### Get Total Users Count 
-```swift
-let userCountsFilter = QueryBuilder.createUserFriendsCountFilter()
-userCountsFilter.includeBlocked = true
-userCountsFilter.online = true
-userCountsFilter.searchQuery = "James"
-CHService.main.getUserCounts(queryFilter:userCountsFilter,completion:{(count,error) in
-    // Do your stuff here
-})
-```
-
-### Get Blocked Users Total Count
+### Get count of Blocked Users
 To get total blocked users count, call `getBlockedUsersCount` function of `CHService` class. Parameters needed are `GetBlockedUserCountFilters` object of `CHService` class. Assign variables to `GetBlockedUserCountFilters` object according to your need. List of variables are
-1. **isOnline** -> True to include only online user in result, false to Exclude online users. Default will include both in result
-2. **search** -> String value to search friends on the basis of name.
+
+| Name | Type | Required | Description | 
+| --- | --- | --- | --- |
+| isOnline | Bool | Optional | True to include only online user in result, false to Exclude online users. Not assigning will include both in result |
+| search | String | Optional | String value to search friends on the basis of name |
+
 ```swift
 let blockedUsersCount = QueryBuilder.instance.createUserFriendsCountFilter()
 blockedUsersCount.isOnline = false
@@ -145,7 +143,12 @@ CHService.main.getBlockedUsersCount(queryFilter:friendsCountFilter,completion:{(
 ```
 
 ### Change a User Visibility 
-To change a user visibility, call `changeUserVisibility` function of `CHService` class. Parameter needed is `isVisible` as `Bool` value. Completion handler will provide `CHUser` object and optional `Error` object.
+To change a user visibility, call `changeUserVisibility` function of `CHService` class. Parameter needed are:
+
+| Name | Type | Required | Description | 
+| --- | --- | --- | --- |
+| isVisible | Bool | Optional | Bool value `true` for Visible, `false` for hidden |
+| completion | (CHUser?,Error?) | Optional | Completion handler with optional `CHUser` object and an optional `Error` object |
 
 ```swift
 let visibility = false
@@ -155,7 +158,12 @@ CHService.main.changeUserVisibility(isVisible: visibility, completion: {(user,er
 ```
 
 ### Change Notification Settings
-To turn on and off notifications, call `changeNotificationSetting` function of `CHService` class. Parameter needed is `isNotificationOn` as `Bool` value.Completion handler will provide `CHUser` object if api call is successful and optional `Error` object.
+To turn on and off notifications, call `changeNotificationSetting` function of `CHService` class. Parameter needed are
+
+| Name | Type | Required | Description | 
+| --- | --- | --- | --- |
+| isNotificationOn | Bool | Optional | Bool value `true` for turning on notifications, `false` for turning off |
+| completion | (CHUser?,Error?) | Optional | Completion handler with optional `CHUser` object and an optional `Error` object |
 
 ```swift
 CHService.main.changeNotificationSetting(isNotificationOn: false, completion: {(user,error) in
