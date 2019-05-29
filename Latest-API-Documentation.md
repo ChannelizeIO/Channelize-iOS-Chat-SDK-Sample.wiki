@@ -50,8 +50,11 @@ CHService.main.blockUser(userId:"20456",completion:{(status,error) in
 
 ### Get Blocked Users List
 To get blocked users list, call `getBlockedUsers` function of `CHService` class. Parameter required is `GetBlockedUserFilters` of `QueryBuilder` class. Assign variable to `GetBlockedUserFilters` object according to your requirement. Not assigning any variable will return default result. Variables are:
-1. **limit** -> Variable to set limit of number of results in one API Call
-2. **skip** -> Variable to set offset of next api Call like 0,30,60
+
+| Name | Type | Required | Description | 
+| --- | --- | --- | --- |
+| limit | Int | Optional | Variable to set limit of number of results in one API Call |
+| skip | Int | Optional | Variable to set offset of next api Call like 0,30,60 |
 
 ```swift
 let blockedUsersQuery = QueryBuilder.instance.createBlockedUsersListFilter()
@@ -64,16 +67,19 @@ CHService.main.getBlockedUsers(queryFilter:blockedUsersQuery,completion:{(users,
 
 ### Get Friends list
 To get Friends List, call `getFriendsList` function of `CHService` class. Parameter needed is `GetFriendsFilters` object of `QueryBuilder` class. Assign variables to `GetFriendsFilters` object according to your needs. List of variables are
-1. isOnline -> True to include only online user in result, false to Exclude online users. Default will include both in result
-2. limit -> Variable to set limit of number of results in one API Call
-3. skip -> Variable to set offset of next api Call like 0,30,60
-4. includeBlocked -> `true` to include blocked user in result, `false` to exclude. Not assigning will include all.
-5. skipUserIds -> String containing comma separated members ids to be skipped in result. Useful when adding members to a group, you can skip ids of current members of group
-6. searchQuery -> String value to search friends on the basis of name.
-7. sort -> Sortign order. either `.DESC` or `.ASC`
+
+| Name | Type | Required | Description | 
+| --- | --- | --- | --- |
+| isOnline | Bool | Optional | True to include only online user in result, false to Exclude online users. Default will include both in result |
+| limit | Int | Optional | Variable to set limit of number of results in one API Call |
+| skip | Int | Optional | Variable to set offset of next api Call like 0,30,60 |
+| includeBlocked | Bool | Optional | `true` to include blocked user in result, `false` to exclude. Not assigning will include all. |
+| skipUserIds | String | Optional | String containing comma separated members ids to be skipped in result. Useful when adding members to a group, you can skip ids of current members of group |
+| searchQuery | String | Optional | String value to search friends on the basis of name. | 
+| sort | `OrderType`| Optional | Sortign order. either `.DESC` or `.ASC` |
 
 ```swift
-let friendsFilter = QueryBuilder.createUserFriendsListFilter()
+let friendsFilter = QueryBuilder.instance.createUserFriendsListFilter()
 friendsFilter.online = true
 friendsFilter.limit = 30
 friendsFilter.skip = 0
@@ -88,9 +94,12 @@ CHService.main.getFriendsList(queryFilter:friendsFilter,completion:{(users,error
 
 ### Get Total Friends Count
 To get total friends cout, call `getFriendsCount` function of `CHService` class. Parameters needed are `GetFriendsCountFilters` object of `CHService` class. Assign variables to `GetFriendsCountFilters` object according to your need. List of variables are
-1. **includeBlocked** -> `true` to include blocked user in result, `false` to exclude. Not assigning will include all.
-2. **isOnline** -> True to include only online user in result, false to Exclude online users. Default will include both in result
-3. **search** -> String value to search friends on the basis of name.
+
+| Name | Type | Required | Description | 
+| --- | --- | --- | --- |
+| includeBlocked | Bool | Optional | `true` to include blocked user in result, `false` to exclude. Not assigning will include all. |
+| isOnline | Bool | Optional | True to include only online user in result, false to Exclude online users. Not assigning will include both in result |
+| search | String | Optional | String value to search friends on the basis of name |
 
 ```swift
 let friendsCountFilter = QueryBuilder.instance.createUserFriendsCountFilter()
