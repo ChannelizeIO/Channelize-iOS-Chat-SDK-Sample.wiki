@@ -2,10 +2,13 @@
 
 ### Get Users List
 To get users list call `getUsersList` function of `CHService` class. You need to pass `GetUserFilters` object of `QueryBuilder` class. Assign variable to `GetUserFilters` object according to your requirement. Not assigning any variable will return default result. Variables are:
-1. **isOnline** -> True to include only online user in result, false to Exclude online users. Default will include both in result
-2. **limit** -> Variable to set limit of number of results in one API Call
-3. **skip** -> Variable to set offset of Next API call like 0,30,60
-4. **searchQuery** -> String value to filter search. Use it when you are searching for users
+
+| Name | Type | Required | Description | 
+| --- | --- | --- | --- |
+| isOnline | Bool | Optional | True to include only online user in result, false to Exclude online users. Default will include both in result |
+| limit | Int | Optional | Variable to set limit of number of results in one API Call |
+| skip | Int | Optional | Variable to set offset of Next API call like 0,30,60 |
+| searchQuery | String | Optional | String value to filter search. Use it when you are searching for users |
 
 ```swift
 let getUserSearchQuery = QueryBuilder.instance.createUserListFilter()
