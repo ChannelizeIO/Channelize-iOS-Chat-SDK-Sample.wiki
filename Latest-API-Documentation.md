@@ -50,6 +50,15 @@ CHService.main.getBlockedUsers(queryFilter:blockedUsersQuery,completion:{(users,
 ```
 
 ### Get Friends list
+To get Friends List, call `getFriendsList` function of `CHService` class. Parameter needed is `GetFriendsFilters` object of `QueryBuilder` class. Assign variables to `GetFriendsFilters` object according to your needs. List of variables are
+1. isOnline -> True to include only online user in result, false to Exclude online users. Default will include both in result
+2. limit -> Variable to set limit of number of results in one API Call
+3. skip -> Variable to set offset of next api Call like 0,30,60
+4. includeBlocked -> `true` to include blocked user in result, `false` to exclude. Not assigning will include all.
+5. skipUserIds -> String containing comma separated members ids to be skipped in result. Useful when adding members to a group, you can skip ids of current members of group
+6. searchQuery -> String value to search friends on the basis of name.
+7. sort -> Sortign order. either `.DESC` or `.ASC`
+
 ```swift
 let friendsFilter = QueryBuilder.createUserFriendsListFilter()
 friendsFilter.online = true
@@ -65,6 +74,11 @@ CHService.main.getFriendsList(queryFilter:friendsFilter,completion:{(users,error
 ```
 
 ### Get Total Friends Count
+To get total friends cout, call `getFriendsCount` function of `CHService` class. Parameters needed are `GetFriendsCountFilters` object of `CHService` class. Assign variables to `GetFriendsCountFilters` object according to your need. List of variables are
+1. **includeBlocked** -> `true` to include blocked user in result, `false` to exclude. Not assigning will include all.
+2. **isOnline** -> True to include only online user in result, false to Exclude online users. Default will include both in result
+3. **search** -> String value to search friends on the basis of name.
+
 ```swift
 let friendsCountFilter = QueryBuilder.instance.createUserFriendsCountFilter()
 friendsCountFilter.online = false
@@ -96,22 +110,16 @@ CHService.main.getUserCounts(queryFilter:userCountsFilter,completion:{(count,err
 ```
 
 ### Get Blocked Users Total Count
+To get total blocked users count, call `getBlockedUsersCount` function of `CHService` class. Parameters needed are `GetBlockedUserCountFilters` object of `CHService` class. Assign variables to `GetBlockedUserCountFilters` object according to your need. List of variables are
+1. **isOnline** -> True to include only online user in result, false to Exclude online users. Default will include both in result
+2. **search** -> String value to search friends on the basis of name.
 ```swift
+let blockedUsersCount = QueryBuilder.instance.createUserFriendsCountFilter()
+blockedUsersCount.isOnline = false
+blockedUsersCount.search = "James"
 CHService.main.getBlockedUsersCount(queryFilter:friendsCountFilter,completion:{(count,error) in
     // Do your stuff here
 })
-```
-
-### Get Online Users
-```swift
-let friendsQuery = QueryBuilder.instance.createUserFriendsListFilter()
-friendsQuery.online = true
-friendsQuery.limit = defaultLimit
-friendsQuery.skip = 0
-CHService.main.getOnlineUsers(queryFilter: friendsQuery, completion: {(users,error) in
-    // Do your stuff here
-})
-                    
 ```
 
 ### Change a User Visibility 
