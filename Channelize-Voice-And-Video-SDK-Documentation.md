@@ -3,11 +3,12 @@ If you are Using both API and UI SDK, then it is Already integrated in UI SDK. Y
 ```swift
 CHCustomOptions.enableVoiceVideo = true // TRUE => Enabled , FALSE => Disabled
 ```
-## Launch Call SDK
-If you are not using our UI SDK and Want to use Voice and Video SDK, then follow below procedure
 
-#### Create a call Object
-You have to create a `CHActiveCallObject` by calling below function
+## Outgoing Call Procedure:
+If you are not using Channelize UI SDK, to make a outgoing call follow below procedure
+
+### Create a call Object
+You have to create a `CHActiveCall` object by calling below method
 ```swift
 /*
 Parameters Required
@@ -16,10 +17,8 @@ Parameters Required
 */
 let callObject = ChVoiceVideo.getCallObject(user: CHUSER_OBJECT, type: TYPE_OF_CALL)
 ```
-
-#### Launch Call UI
-Launch Call SDK by using below code
-
+### Launch Call UI
+After creating call object, call below method to start a outgoing Call
 ```swift
 /*
 Parameters Required
