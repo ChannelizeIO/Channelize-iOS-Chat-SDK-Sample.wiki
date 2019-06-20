@@ -31,7 +31,18 @@ ChVoiceVideo.launchCallViewController(navigationController: UINAVIGATIONCONTROLL
 ```
 
 ## Incoming Call Procedure
-To handle incoming call, Channelize is using `Pushkit` and `Callkit` frameworks. To Handle incoming call open your `AppDelegate.swift` file, import `Pushkit` framework and confirm `AppDelegate` class to `PKPushRegistryDelegate` protocols and paste following code:
+To handle incoming call, Channelize is using `Pushkit` and `Callkit` frameworks. To Handle incoming call open your `AppDelegate.swift` file, import `Pushkit` framework.
+
+1. Create a variable for push registry
+```swift
+let pushRegistry = PKPushRegistry(queue: DispatchQueue.main)
+```
+2.In `didFinishLaunchingWithOptions` method paste following code
+```swift
+pushRegistry.delegate = self
+pushRegistry.desiredPushTypes = [.voIP]
+```
+3. Confirm `AppDelegate` class to `PKPushRegistryDelegate` protocols and paste following code:
 
 ```swift
 func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
