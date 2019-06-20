@@ -34,19 +34,23 @@ ChVoiceVideo.launchCallViewController(navigationController: UINAVIGATIONCONTROLL
 
 To handle Incoming call,make sure Background Modes are on in your app with `Voice over Ip,Background Fetch` options are enabled
 
+Make sure to upload VOIP certificate .pem file and VOIP key .pem file on Channelize Dashboard for incoming call in iOS.
+
 ![](https://i.imgur.com/qQqEqF8.png)
 
-To handle incoming call, Channelize is using `Pushkit` and `Callkit` frameworks. To Handle incoming call open your `AppDelegate.swift` file, import `Pushkit` framework.
+For incoming call, Channelize is using `Pushkit` and `Callkit` frameworks. To Handle incoming call open your `AppDelegate.swift` file, import `Pushkit` framework.
 
 1. Create a variable for push registry
 ```swift
 let pushRegistry = PKPushRegistry(queue: DispatchQueue.main)
 ```
-2.In `didFinishLaunchingWithOptions` method paste following code
+
+2. In `didFinishLaunchingWithOptions` method paste following code
 ```swift
 pushRegistry.delegate = self
 pushRegistry.desiredPushTypes = [.voIP]
 ```
+
 3. Confirm `AppDelegate` class to `PKPushRegistryDelegate` protocols and paste following code:
 
 ```swift
