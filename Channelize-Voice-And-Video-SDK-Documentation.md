@@ -31,6 +31,11 @@ ChVoiceVideo.launchCallViewController(navigationController: UINAVIGATIONCONTROLL
 ```
 
 ## Incoming Call Procedure
+
+To handle Incoming call,make sure Background Modes are on in your app with `Voice over Ip,Background Fetch` options are enabled
+
+![](https://i.imgur.com/qQqEqF8.png)
+
 To handle incoming call, Channelize is using `Pushkit` and `Callkit` frameworks. To Handle incoming call open your `AppDelegate.swift` file, import `Pushkit` framework.
 
 1. Create a variable for push registry
