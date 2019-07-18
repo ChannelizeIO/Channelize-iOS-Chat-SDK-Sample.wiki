@@ -1,9 +1,3 @@
-## Enable or Disable Calling Feature
-If you are Using both API and UI SDK, then it is Already integrated in UI SDK. You can enable or Disable this feature in UI SDK customization by using below code
-```swift
-CHCustomOptions.enableVoiceVideo = true // TRUE => Enabled , FALSE => Disabled
-```
-
 ## Pod Installation
 
 Add the following pod to the Podfile.
