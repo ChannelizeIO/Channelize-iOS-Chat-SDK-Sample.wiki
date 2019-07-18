@@ -4,54 +4,95 @@ If you are Using both API and UI SDK, then it is Already integrated in UI SDK. Y
 CHCustomOptions.enableVoiceVideo = true // TRUE => Enabled , FALSE => Disabled
 ```
 
-## Outgoing Call Procedure:
-If you are not using Channelize UI SDK, to make a outgoing call follow below procedure
+## Pod Installation
 
-#### Create a call Object
-You have to create a `CHActiveCall` object by calling below method
+Add the following pod to the Podfile.
+```xml
+pod 'ChannelizeCall'
+```
+And then install the Channelize Call SDK through CocoaPods.
+```xml
+pod install
+```
+
+## Required Files
+
+You need to set up account on Agora.io to get agora app key. After getting key, please add following key in your `Channelize-Info.plist` file.
+```xml
+<key>AGORA_API_KEY</key>
+<string>YOUR_AGORA_KEY</string>
+```
+
+## Using SDK Method and Properties
+
+**Note: Where ever you want to use Channelize, please import following**
 ```swift
-/*
-Parameters Required
-1. user : Type => CHUser, Required => Yes, Description => User with whom you are making Call
-2. type : Type => CallScreen, Required => Yes, Description => Type of call, Possible Values => .voice or .video
-*/
+import Channelize_Voice_Video
+```
+
+
+## Using Channelize API and UI SDKs
+
+If you are Using both API and UI SDK, then it is Already integrated in UI SDK. You can enable or Disable this feature in UI SDK customization by using below code
+
+```swift
+CHCustomOptions.enableVoiceVideo = true // TRUE => Enabled , FALSE => Disabled
+```
+
+## Using Only Channelize API SDK
+
+If you are not using Channelize UI SDK, follow below process to make Incoming and Outgoing call.
+
+### Make Out Going Calls
+
+#### Create A Call Object:
+
+First create a call object by Calling `getCallObject` function of Call SDK,
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| user | `CHUser` | Yes | `CHUser` object of user whom with you are making call |
+| type | `CallScreen` | Yes | Type of call, Possible Values => .voice or .video |
+
+
+```swift
 let userObject : CHUser = currentConversationUser
 let callType : CallScreen = .video
 let callObject = ChVoiceVideo.getCallObject(user: userObject, type: callType)
 ```
+
 #### Launch Call UI
+
 After creating call object, call below method to start a outgoing Call
+
 ```swift
-/*
-Parameters Required
-1. navigationContoller : Type => UINavigationController, Required => Yes
-2. activeCall : Type => CHActiveCall, Required => Yes, Description => call Object Created above
-*/
-ChVoiceVideo.launchCallViewController(navigationController: UINAVIGATIONCONTROLLER,activeCall:CALL_OBJECT)
+ChVoiceVideo.launchCallViewController(navigationController: UINAVIGATIONCONTROLLER,activeCall:callObject)
 ```
 
-## Incoming Call Procedure
+### Make Incoming Calls
 
-To handle Incoming call,make sure Background Modes are on in your app with `Voice over Ip,Background Fetch` options are enabled
-
-Make sure to upload VOIP certificate .pem file and VOIP key .pem file on Channelize Dashboard for incoming call in iOS.
+To handle Incoming call,make sure Background Modes are on in your app with Voice over Ip,Background Fetch options are enabled.
 
 ![](https://i.imgur.com/qQqEqF8.png)
 
-For incoming call, Channelize is using `Pushkit` and `Callkit` frameworks. To Handle incoming call open your `AppDelegate.swift` file, import `Pushkit` framework.
 
-1. Create a variable for push registry
+Also Make sure to upload VOIP certificate .pem file and VOIP key .pem file on Channelize Dashboard for incoming call in iOS.
+
+For incoming call, Channelize is using Pushkit and Callkit frameworks. To Handle incoming call open your AppDelegate.swift file, import Pushkit framework.
+
+Create a variable for push registry
 ```swift
 let pushRegistry = PKPushRegistry(queue: DispatchQueue.main)
 ```
 
-2. In `didFinishLaunchingWithOptions` method paste following code
+In `didFinishLaunchingWithOptions` method paste following code
+
 ```swift
 pushRegistry.delegate = self
 pushRegistry.desiredPushTypes = [.voIP]
 ```
 
-3. Confirm `AppDelegate` class to `PKPushRegistryDelegate` protocols and paste following code:
+Confirm `AppDelegate` class to `PKPushRegistryDelegate` protocols and paste following code:
 
 ```swift
 func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
@@ -88,5 +129,5 @@ func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload
 func pushRegistry(_ registry: PKPushRegistry, didInvalidatePushTokenFor type: PKPushType) {
     print("\(#function) token invalidated")
 }
-```
 
+```
